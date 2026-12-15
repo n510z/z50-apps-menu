@@ -1,0 +1,5 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+m4-ext-loader/build_ext.py	6937	2026-12-04	Build the ext-loader prototype and NKA1 applications with extended metadata (hdr_size 128).	build_nka	USERPATH
+m4-ext-loader/test_ext_loader.py	30716	2026-12-04	Unicorn bench of the ext-loader prototype (ext_scan / ext_spawn / ext_send / mailbox).	build_nka, capstone, unicorn, z50_native	USERPATH
+w1-apps-early-label/build_apps_early_label.py	5024	2026-12-04	WO-A1 = exact WO + early label for the 'Apps: SNAKE.NKA' row (text slot 0x3f).	video_profiles_lab, z30_extensions	USERPATH FWREF
+w1-apps-early-label/ram_probe.py	7435	2026-12-04	ram_probe.py — coordinator probe (2026-12-04): read the menu engine's RAM structures of WO in QEMU.	boot_health, session_z50, z50_input	USERPATH FWREF

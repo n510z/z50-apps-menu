@@ -1,0 +1,15 @@
+# firmware images (31 MB) never enter the tree: the builder wo-a1/build_apps_early_label.py
+# and EG1630WO-A1.json (sha256, edits) are the source of truth; the built image ships as a
+# GitHub Release asset (see release/)
+*.BIN
+
+# release assembly output (release/make_release.py --out-dir)
+release/out/
+
+# python
+__pycache__/
+*.pyc
+
+# local emulation sessions / dumps
+*.img
+*.ppm

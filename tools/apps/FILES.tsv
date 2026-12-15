@@ -1,0 +1,54 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+build_btscan.py	786	2026-11-13	Build BTSCAN.NKA with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+build_enctest.py	845	2026-11-14	Build ENCTEST (encoder frame-size ladder through the PRM1 block) with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+build_hidh148.py	1155	2026-11-13	Build the ARM926 HID host from mv10/apps/nes146/nes/bt/hidh926.c into nes146/nes/bt/hidh926_blob.h with the	build_hidh926	USERPATH FWREF
+build_hwprobe.py	798	2026-11-14	Build HWPROBE.NKA with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+build_lutlab.py	810	2026-11-15	Build LUTLAB (video tone table capture) with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+build_lutlab2.py	893	2026-11-15	Build LUTLAB 2 (video tone curves: Log, looks, .cube) with the project's NKA builder (read-only use of	build_nka	USERPATH
+build_nes146.py	1041	2026-11-14	Build NES S151 (NES emulator + Bluetooth gamepad) from mv10/apps/nes146 with the project's NKA builder	build_nka	USERPATH
+build_vdlab.py	842	2026-11-14	Build VDLAB (unified video lab: modes + size ladder + NKA launcher + RAM tools) with the project's	build_nka	USERPATH
+build_vtest.py	801	2026-11-14	Build VTEST (live bitrate / GOP tester) with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+check_hwboot.py	2642	2026-11-14	Check A:\\HWBOOT.BIN (HWPROBE 3, stage 15) against the EG image and HWPROBE.TXT.		FWREF
+test_btscan.py	17264	2026-11-13	Unicorn test of BTSCAN.NKA against the REAL stock EG code of the Bluetooth API layer.	PIL, unicorn	FWREF
+test_enctest.py	11640	2026-11-14		unicorn	USERPATH FWREF
+test_hwprobe.py	21718	2026-11-14	Unicorn bench for HWPROBE 4 (apps/hwprobe/hwprobe.c).	ctypes, unicorn	FWREF
+test_log155.py	10049	2026-11-16	S155-LOG bench (Unicorn): every hook behaves exactly like the original entry, and the record is right.	build_log155, unicorn	
+test_log156.py	2003	2026-11-18	S156-LOG bench: the whole S155 bench (test_log155.py) run on the S156 image, plus S156's own checks.	build_log155, build_log156	
+test_nes146.py	3210	2026-11-13	Bench for NES S146: the S145 Unicorn bench (emulator/emulator/test_apps_s145.py, read-only) run on the S146 build,	build_nka, test_apps_s145	USERPATH
+test_nes147.py	7474	2026-11-13	Bench for NES S147: the HID host is put into a RUNNING ARM926 (the camera: reset bit 0 from power on, see	arm926_hidh_model, build_nka, test_apps_s145, unicorn	USERPATH
+test_nes148.py	7853	2026-11-13	Bench for NES S148 (file kept from S147): the HID host is put into a RUNNING ARM926 (the camera: reset bit 0 from power on, see	arm926_hidh_model, build_nka, test_apps_s145, unicorn	USERPATH
+test_nes149.py	9458	2026-11-14	Bench for NES S149 (file kept from S147): the HID host is put into a RUNNING ARM926 (the camera: reset bit 0 from power on, see	arm926_hidh_model, build_nka, test_apps_s145, unicorn	USERPATH
+test_nes150.py	14781	2026-11-14	Bench for NES S150: the HID host in a RUNNING ARM926 whose tasks are in USER mode, as on the camera.	arm926_hidh_model, build_nka, test_apps_s145, unicorn	USERPATH FWREF
+test_nes151.py	18305	2026-11-14	Bench for NES S151 (S150 bench + the S151 changes: stack log hook in a running ARM926, CAM_SetSecurity before the	arm926_hidh_model, build_nka, test_apps_s145, unicorn	USERPATH FWREF
+test_remote.py	20101	2026-11-16	Unicorn behavioural bench for S152-RMT (apps/fwpatch/build_rmt152.py).	build_rmt152, unicorn	USERPATH FWREF
+test_remote_console.py	25730	2026-11-16	Mock-camera test for apps/usb/z50_remote.py, the PC side of S152-RMT.	PIL, a, z50_remote	
+test_s149.py	4222	2026-11-15	Unicorn bench for S149-MEM (apps/fwpatch/build_s149.py). Runs the real entry of 0x101272AA up to 0x101272B4 in	build_s149, unicorn	
+test_touch.py	12400	2026-11-16	Unicorn bench for touch from the PC: the S153-TCH handler (apps/fwpatch/build_rmt153.py) and the	build_rmt153, unicorn	USERPATH FWREF
+test_usb_console.py	8681	2026-11-15	Mock-camera test for apps/usb/z50_console.py - the review of 2026-11-15 showed the console was	z50_console	
+test_usbwrite.py	11950	2026-11-15	Unicorn behavioural bench for the S148-USBW dispatchers (apps/fwpatch/build_usbwrite.py).	build_usbwrite, unicorn	USERPATH FWREF
+test_vdlab.py	21389	2026-11-15	Unicorn bench for VDLAB 2 (apps/vdlab/vdlab.c) on the S144 image and a camera-like page table.	unicorn	USERPATH FWREF
+test_vtest.py	11916	2026-11-14	Unicorn bench for VTEST (apps/vtest/vtest.c).	unicorn	USERPATH FWREF
+btscan/btscan.c	27985	2026-11-28	BTSCAN.NKA v7 - probe: classic Bluetooth device discovery on the Nikon Z50 (C2.60) from an NKA application.		
+enctest/enctest.c	11614	2026-11-14	ENCTEST: H.264 encoder frame-size ladder for the Nikon Z50 open-gate firmware (S131..S144), run as an NKA		
+enctest2/encprobe.py	9892	2026-11-15	ENCTEST 2 phase A: live H.264 encoder timing probe, uploaded over USB (S148 FEE3/FEE4), no firmware change.	video_profiles_lab	USERPATH
+enctest2/test_encprobe.py	6984	2026-11-15	Unicorn bench for the ENCTEST 2 probe (encprobe.py): runs the emitted Thumb code itself.	unicorn	
+enctest2/z50_enctest2.py	15923	2026-11-15	ENCTEST 2 phase A over USB (S148 FEE3/FEE4): per-frame H.264 encode time of a real recording.	video_profiles_lab, z50_ptp	USERPATH
+lcdsnap/lcdsnap.c	7059	2026-11-23	LCDSNAP 2: read-only stock snapshot/trace of the LCD bring-up registers, for the Linux display driver.		
+lcdsnap/test_lcdsnap.py	5408	2026-11-23	LCDSNAP 1 (SNAKE.NKA) as compiled ARM code in Unicorn on the S140 application fixture (test_apps_s140.Machine):	build_nka, test_apps_s140, unicorn	USERPATH
+paneltest/paneltest.c	8859	2026-11-24	PANELTEST 1: stock-side check of the Linux LCD panel bring-up. Stage A (read only, saved at once): panel calibration pointer 0xc1809e00 and 0x200 bytes behind it (gamma		
+paneltest/test_paneltest.py	6020	2026-11-24	PANELTEST 1 (SNAKE.NKA) as compiled ARM code in Unicorn on the S140 application fixture	build_nka, test_apps_s140, unicorn	USERPATH FWREF
+paneltest2/paneltest2.c	12552	2026-11-24	PANELTEST 2: on the stock firmware with a working LCD, make the system step by step look like Linux and		
+paneltest2/test_paneltest2.py	7665	2026-11-24	PANELTEST 2 (SNAKE.NKA) as compiled ARM code in Unicorn on the S140 application fixture	build_nka, test_apps_s140, unicorn	USERPATH FWREF
+paneltest3/paneltest3.c	11094	2026-11-24	PANELTEST 3: run the Linux display start-up inside the stock firmware and watch the frame flag.		
+paneltest3/paneltest3_seq.h	5789	2026-11-24	Generated from isledovania/2026-11-24-socionext-lcd/main/lcd/q3-restart-only.txt (display part, lines 41-196):		
+paneltest3/test_paneltest3.py	5660	2026-11-24	PANELTEST 3 (SNAKE.NKA) as compiled ARM code in Unicorn on the S140 application fixture. Checks the	build_nka, test_apps_s140, unicorn	USERPATH FWREF
+regsnap/regsnap.c	5772	2026-11-24	REGSNAP 1: stock snapshot of whole register pages with the LCD on, for the page-by-page comparison with		
+regsnap/test_regsnap.py	4554	2026-11-24	REGSNAP 1 (SNAKE.NKA) as compiled ARM code in Unicorn on the S140 application fixture: every page is	build_nka, test_apps_s140, unicorn	USERPATH
+regsnap2/regsnap2.c	4994	2026-11-24	REGSNAP 2: stock snapshot of the system pages REGSNAP 1 did not cover (0x04251000-0x0425F000, rest of		
+regsnap2/test_regsnap2.py	3036	2026-11-24	REGSNAP 2 (SNAKE.NKA) in Unicorn on the S140 application fixture: 38 system pages saved as A:\\S<page>.BIN	build_nka, test_apps_s140, unicorn	USERPATH
+usb/z50_bootlog.py	5094	2026-11-16	Read the S155-LOG power-on journal (firmware EG1630WN) from the camera over USB.	the	
+usb/z50_console.py	17024	2026-11-15	Z50 USB console: full camera control over the Nikon service channel (0x94FD/FE/FF, FEE0..FEE7).	z50_ptp	USERPATH FWREF
+usb/z50_emu_inputs.py	3900	2026-11-18	Read the camera-side inputs the emulator lacks (docs/15-EMULATOR-RU.md section 7.1) over USB.		
+usb/z50_remote.py	36379	2026-11-16	Z50 remote control over USB: see the camera screen on the PC and press its keys.	PIL, tkinter, z50_ptp	USERPATH FWREF
+usb/z50_toneprobe.py	14189	2026-11-15	Tone-module probe: does calculation module 0 (id 0x43100002) run in movie mode? READ-ONLY.	z50_debug, z50_ptp	USERPATH FWREF
+vtest/vtest.c	16716	2026-11-14	VTEST: live video bitrate / GOP tester for the Nikon Z50 C2.60, run as an NKA application (Apps line, movie mode).		FWREF
