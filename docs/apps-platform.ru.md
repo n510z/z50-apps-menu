@@ -149,7 +149,7 @@ NKA `build_nka.py` — описаны в **z50-open-gate** / **z50-firmware-re**
 
 ## Первоисточники
 
-- workspace: `git\docs\06-apps-platform\01-nka-format-and-loader.md` — глава о платформе
+- workspace: [`git\docs\06-apps-platform\01-nka-format-and-loader.md`](01-nka-format-and-loader.md) — глава о платформе
   приложений, по которой сделана эта адаптация.
-- workspace: `emulator\tools\` — сборщики серии (`build_open_gate_s13x.py`, `build_nka.py`).
-- workspace: `mv10\docs\07` — старый документ с исторической ошибкой «44 байта» (см. § 2).
+- workspace: [`emulator\tools\`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/tools) — сборщики серии (`build_open_gate_s13x.py`, `build_nka.py`).
+- workspace: [`mv10\docs\07`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/07-APPS-AND-FIRMWARE-DEV-RU.md) — старый документ с исторической ошибкой «44 байта» (см. § 2).

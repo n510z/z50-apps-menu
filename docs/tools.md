@@ -22,7 +22,7 @@ id in the param; our Apps row corresponds to slot `0x3f`, flags `0x1200`, id `0x
 
 ## 2. Reading menu RAM on a live camera (USB, no flashing)
 
-Console: `mv10/apps/usb/z50_console.py` (documented in **z50-firmware-re**). FEE0/FEE1/FEE2 reads
+Console: [`mv10/apps/usb/z50_console.py`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/usb/z50_console.py) (documented in **z50-firmware-re**). FEE0/FEE1/FEE2 reads
 work on the S70R-lineage firmware already on the camera; FEE3 writes / FEE4 calls require
 S148-USBW.
 
@@ -64,7 +64,7 @@ tables `0xc2011538`, flash controls (`0x11d471a0`, `0x11d8936c`). The series' re
 |---|---|---|
 | [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | the real early hook of the WO-A1 image + the native S13 continuation; SET_TEXT — a recorder | 9/9 ([`wo-a1/stand.log`](../wo-a1/stand.log)) |
 | [`ext-loader/test_ext_loader.py`](../ext-loader/test_ext_loader.py) | [`ext_loader.c`](../ext-loader/ext_loader.c) code (cross-gcc) in a Unicorn Cortex-A15, every firmware service stubbed | 20/20, 147 checks ([`ext-loader/COORD-rerun-stand.log`](../ext-loader/COORD-rerun-stand.log)) |
-| the M2 stand (not copied into the repository; see "Provenance") | the S138 page-init wrapper, cases A–D | see [apps-row-white-field.md](apps-row-white-field.md), § 3 |
+| [M2 test harness](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/m2_stand.py) | the S138 page-init wrapper, cases A–D | see [apps-row-white-field.md](apps-row-white-field.md), § 3 |
 
 The stand pattern: the code executes natively, firmware services are replaced by recording
 stubs, fixtures check the malloc/free balance and side effects. Without the stock image (except
@@ -93,10 +93,9 @@ when the image hook itself is under test).
 
 ## Provenance
 
-- workspace: `Z:\proshivka\emulator\tools\` — the series' builders (`build_safe.py`,
+- workspace: [`emulator/tools`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) — the series' builders (`build_safe.py`,
   `build_open_gate_s13x.py`, `build_nka.py`) and the modules `video_profiles_lab`,
   `z30_extensions.patch`.
-- workspace: `C:\tmp\z50-r3\work\coord\` — the copies the `tools/` files of this repository
+- workspace: [`coord`](../tools/) — the copies the `tools/` files of this repository
   were taken from.
-- workspace: `C:\tmp\z50-r3\work\m2-apps-row-glitch\m2_stand.py` — the M2 stand (not copied
-  into the repository).
+- workspace: [`m2_stand.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/m2_stand.py) — the M2 harness in the shared archive.

@@ -45,5 +45,5 @@ python -I -B test_ext_loader.py
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m4-ext-loader\` — все файлы этой
+- workspace: [`isledovania/2026-12-04-menu-ext/m4-ext-loader`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/REPORT-RU.md) — все файлы этой
   папки (2026-12-04), отчёт `REPORT-RU.md`.

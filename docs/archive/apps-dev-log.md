@@ -2,7 +2,7 @@
 
 [Русская версия](apps-dev-log.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\apps\README-RU.md, 2026-11-13.
+> Archival document. Original: [`Z:\proshivka\mv10\apps\README-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/README-RU.md), 2026-11-13.
 
 Tags (the tags of the original are given in Latin form): [U] / [execution in Unicorn] — executed in the Unicorn emulator; [М] — checked on a model only (stand/mock without camera code); [S] — established by static analysis of the firmware code (disassembly/decompiled code); [S + стенд] — from static code analysis and a test-stand check; [К] — verified on a real camera.
 
@@ -302,7 +302,7 @@ S146 = a copy of the S145 sources (`nes146/nes`, `nes146/nes/bt`; the ARM926 cod
 - after SEARCH the first found gamepad (major class 5) connects without presses;
 - after a failure — the yellow hint `NO ANSWER: PRESS PAIR 3 S AGAIN` (a conclusion of BTSCAN v7).
 Build `python build_nes146.py` → `out/nes146/SNAKE.NKA`; stand `python -B test_nes146.py` (the S145 stand from
-`emulator/emulator/test_apps_s145.py` on this build + an auto-connect test): 5 passed, manual selection skipped.
+[`emulator/emulator/test_apps_s145.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/test_apps_s145.py) on this build + an auto-connect test): 5 passed, manual selection skipped.
 Instructions — `out/nes146/README-RU.txt`. Not checked on the camera.
 
 What is not solved: the gamepad itself will start the pairing when the camera opens its HID channel 0x11 (this is what devices
@@ -493,8 +493,8 @@ a touch), `key`, `dial`, `raw`, `tap`, `touches`, `plane`. Details — [`../docs
 **S155-LOG** (`fwpatch/build_log155.py` + `log155.c` → `out/usbw/EG1630WN.BIN`, on top of WM): a log of the camera power-on
 in RAM `0xd0388000` — 18 intercepts (APPCTL, the power machine, the MCU answers, the display service, the interface).
 Reading over USB: `usb/z50_bootlog.py`. Stand `test_log155.py` [UNI] 43/43, the QEMU boot and `photo_safe` passed,
-the log in QEMU — `emulator/bootlog_qemu.py`. Not yet installed on the camera. Details — [`docs/15-EMULATOR-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/15-EMULATOR-RU.md) §7.9.
+the log in QEMU — [`emulator/bootlog_qemu.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/bootlog_qemu.py). Not yet installed on the camera. Details — [`docs/15-EMULATOR-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/15-EMULATOR-RU.md) §7.9.
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not included in the repository).
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not included in the repository).

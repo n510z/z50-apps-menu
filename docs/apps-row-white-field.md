@@ -117,9 +117,9 @@ repository.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\emulator\tools\build_safe.py` — the series' builder edit log
+- workspace: [`emulator/tools/build_safe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_safe.py) — the series' builder edit log
   (lines 58–66 and 202–206: the S12/S13 records of the defect and its fix).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\` — the
+- workspace: [`isledovania/2026-12-04-menu-ext/m2-apps-row-glitch`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md) — the
   sub-investigation M2 report.
-- workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — the camera frames of 2026-11-16
+- workspace: [`mv10/apps/out/remote-camera`](../images/remote-camera/) — the camera frames of 2026-11-16
   (`n4`, `n5`, `n6` and the whole n-frame series).

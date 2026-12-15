@@ -320,8 +320,8 @@ again.» и мигающим «Err» — в этом состоянии меню
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — полная серия кадров камеры 2026-11-16
+- workspace: [`mv10/apps/out/remote-camera`](../images/remote-camera/) — полная серия кадров камеры 2026-11-16
   (не копировались шесть побайтовых дублей: `n3.png` = `n1-menu-end.png`, `k3-up.png` =
   `k1-menu.png`, `k8-left.png` = `t1-menu.png` = `k6-right.png`, `w1-fee9-tap.png` =
   `t2-tap.png`, `w4-pinch.png` = `n9-after-exit.png`; сверка sha256 2026-12-06).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — кадры и журналы QEMU-прогонов.
+- workspace: [`isledovania/2026-12-04-menu-ext`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.ru.md) — кадры и журналы QEMU-прогонов.

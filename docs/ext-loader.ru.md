@@ -25,7 +25,7 @@ A:\EXT\MENU.TXT    необязательный описатель строк м
 
 Поправка к прежним представлениям: заголовок NKA1 — **52 байта, а не 44**
 (`struct.calcsize('<IHHIIIIIIHH16s') == 52`; подтверждено кодом загрузчика и сборщиком; старые
-документы [`APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 и `mv10/docs/07` ошибались). 22 байта базового заголовка не
+документы [`APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 и [`mv10/docs/07`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/07-APPS-AND-FIRMWARE-DEV-RU.md) ошибались). 22 байта базового заголовка не
 вмещают имя 20–24 знака + флаги + аргумент по умолчанию + версию, поэтому выбран «расширенный
 заголовок»: блок **EXT1** сразу после заголовка, `hdr_size = 128`. Скан читает только первые
 128 байт файла — seek не нужен (в `app_api_t` его нет, только последовательное чтение [STATIC]),
@@ -182,5 +182,5 @@ BB.NKA, VDLAB.NKA.
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m4-ext-loader\` — отчёт
+- workspace: [`isledovania/2026-12-04-menu-ext/m4-ext-loader`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/REPORT-RU.md) — отчёт
   под-исследования M4 (`REPORT-RU.md`) и первоисточники всех файлов этого прототипа.

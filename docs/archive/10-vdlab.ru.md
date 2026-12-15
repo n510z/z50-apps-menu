@@ -2,7 +2,7 @@
 
 [English version](10-vdlab.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\docs\10-VDLAB-RU.md, 2026-11-15.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\docs\10-VDLAB-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/10-VDLAB-RU.md), 2026-11-15.
 
 
 Дата: 2026-11-15 (V2; V1 от 2026-11-14 закрыта после внешней проверки; камерный сеанс 2026-11-15
@@ -12,7 +12,7 @@
 Компоненты: приложение **VDLAB 2** (видео-режимы, автолесенка максимума кодера, запуск NKA с карты,
 RAM-инструменты, **экран USB BRIDGE** — управление камерой с ПК без ручных цифр), патч прошивки
 **S147-USBW** (запись RAM FEE3 и вызов функции FEE4 по USB) и ПК-консоль `z50_console.py`.
-Всё собрано в `mv10/apps`; ничего вне `mv10` не менялось.
+Всё собрано в [`mv10/apps`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps); ничего вне `mv10` не менялось.
 
 ## Камерный сеанс 2026-11-15 (S146 на камере, VDLAB 2 с открытым экраном USB)
 
@@ -122,7 +122,7 @@ rec2 (0x94FF) не тронут: FEE0/FEE1/FEE2 работают как в S144/
 
 ## 4. ПК-консоль `apps/usb/z50_console.py`
 
-Транспорт — `emulator/tools/z50_usb/z50_ptp.py` (Windows WPD, без изменений). Парсинг ответов
+Транспорт — [`emulator/tools/z50_usb/z50_ptp.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/z50_ptp.py) (Windows WPD, без изменений). Парсинг ответов
 исправлен: `send()`/`write()` → `(код, параметры)`, статус в `params[0]`, слова в `params[1:5]`.
 
 ```

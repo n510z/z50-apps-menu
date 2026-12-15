@@ -85,5 +85,5 @@ the camera off clears everything living in RAM.
 
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) — the series
   summary document (its §8–9 became the basis of this document).
-- workspace: `Z:\proshivka\emulator\emulator\qemu\` — the emulator sources whose possible
+- workspace: [`emulator/emulator/qemu`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/qemu) — the emulator sources whose possible
   edits § 5 item 2 is about.

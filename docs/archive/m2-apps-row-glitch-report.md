@@ -2,7 +2,7 @@
 
 [Русская версия](m2-apps-row-glitch-report.ru.md)
 
-> Archival document. Original: Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\REPORT-RU.md, 2026-12-04.
+> Archival document. Original: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md), 2026-12-04.
 
 Date: 2026-12-04. Assistant M2. The firmware on the camera — the chain up to WO (`<workspace>\mv10\apps\out\usbw\EG1630WO.BIN`).
 Classes: [STATIC] static analysis of the image bytes, [UNI] Unicorn test stand, [CAM] camera/owner, [HYP] hypothesis.
@@ -192,4 +192,4 @@ openings [STATIC+HYP].
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not included in the repository); `<tmp>` — the temporary directory of the workstation `C:\tmp`.
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not included in the repository); `<tmp>` — the temporary directory of the workstation `C:\tmp`.

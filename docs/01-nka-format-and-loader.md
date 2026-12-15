@@ -56,7 +56,7 @@
 | 34 | 2 | `crc16` | CRC-16/XMODEM (poly 0x1021, init 0) образа (байты после заголовка, `image_size`) |
 | 36 | 16 | `name` | имя задачи (ASCII), для информации |
 
-**Противоречие, которое надо знать.** В [`emulator/docs/research/APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 и в `mv10/docs/07` заголовок
+**Противоречие, которое надо знать.** В [`emulator/docs/research/APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 и в [`mv10/docs/07`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/07-APPS-AND-FIRMWARE-DEV-RU.md) заголовок
 назван «44 байта». Это ошибка документов: настоящий размер **52 байта**, `crc16` на **+34**. Это подтверждено кодом
 загрузчика (`hdr_size == sizeof(nka_header_t)`), сборщиком (`HEADER = '<IHHIIIIIIHH16s'` = 52 байта) и тем, что
 VDLAB 2 пришлось исправить: V1 читала 44 байта и CRC со смещения 38 (в поле имени) — «RUN на камере всегда вернул бы -16».
@@ -169,8 +169,8 @@ VDLAB 2 пришлось исправить: V1 читала 44 байта и CR
 | S140 | — (прошивка та же) | — | приложения «Змейка без камеры» и NES (файлы на карте, без перепрошивки) | **работают на камере** (владелец 2026-11-12, без подробностей) |
 
 Сборщики: `../../src/open-gate/build_open_gate_s137.py`, `build_open_gate_s138.py`, `build_open_gate_s139.py`
-(исходники `emulator/tools/`), код загрузчика `../../src/tools/nka/loader.c`, сборщик NKA
-`../../src/open-gate/build_nka.py` (в проекте лежит как `emulator/tools/build_nka.py`). Полная история Open Gate
+(исходники [`emulator/tools/`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/tools)), код загрузчика `../../src/tools/nka/loader.c`, сборщик NKA
+`../../src/open-gate/build_nka.py` (в проекте лежит как [`emulator/tools/build_nka.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_nka.py)). Полная история Open Gate
 (меню размера, S135/S136, предпросмотр после стопа) — в [репозитории Open Gate](https://github.com/n510z/z50-open-gate/blob/main/README.ru.md).
 
 ### S137: значки строк Open Gate
@@ -197,7 +197,7 @@ S137 ставит строкам флаги `0x1201` и значок штатн�
 Режим открытия на чтение — **`0`**: так штатный код открывает `A:\NCSET001.bin` (`0x100d0e80`). Чтение —
 `0x102e37b8(ctx, буфер, длина, &прочитано)`, успех `0x04390080`. Режим `0x101` из старого плана в QEMU дал отказ
 (`open 0x0439008c`, `read 0x04390089`). Проверка в родном QEMU (настоящие ядро и FAT): записали 512 байт,
-прочитали, записали копию — `emulator/reports/s138/read-probe.json`, байты совпали. Сборка пробы:
+прочитали, записали копию — [`emulator/reports/s138/read-probe.json`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/reports/s138/read-probe.json), байты совпали. Сборка пробы:
 `../../src/open-gate/build_diag_s138_read.py` (S137 + одна дописанная процедура, её вызывает `diag_task_probe.py`
 из живой задачи). Штатные читатели проверяют `0x04390080` после `0x102e37b8` (`0x101b80b6`).
 
@@ -215,7 +215,7 @@ S137 ставит строкам флаги `0x1201` и значок штатн�
   выведены из нумерации ядра: `tk_sus_tsk = 0x80180100`, `tk_rsm_tsk = 0x80190100` (код функции 0x18/0x19; рядом
   `ref_tsk 0x17`, `slp_tsk 0x1b`, `wup_tsk 0x1c`). Обёртка — как у штатного `tk_ter_tsk` `0x100364b8`
   (`svc #6`, `ip = код`, `r4 = sp+4`).
-- **ДОКАЗАНО в QEMU на настоящем ядре** (`emulator/reports/s139/sus-probe-r2.json`, пробное приложение
+- **ДОКАЗАНО в QEMU на настоящем ядре** ([`emulator/reports/s139/sus-probe-r2.json`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/reports/s139/sus-probe-r2.json), пробное приложение
   `SUSTEST.NKA`, сборка `build_diag_s139_sus.py`): оба вызова вернули 0, счётчик приостановленного рабочего стоял
   400 мс и пошёл дальше после возобновления. (Запись «не доказано» в старых заметках S139 устарела: прежние
   `sus-probe-r0/r1` сорвались из-за пропущенных контрольных точек на занятом ПК, см. §8.)
@@ -234,7 +234,7 @@ S137 ставит строкам флаги `0x1201` и значок штатн�
 
 Найдена штатная цепочка ядра `0x1003ac2c` → `0x10038a14` (`<< SYSTEM RESTART >>`) → `tm_exit(-1)` (`0x100521bc`,
 `svc #4`). Что `tm_exit` делает на этой камере, не известно: в QEMU вызов монитора не возвращается
-(`emulator/tm_exit_probe.py`, трассировка `reports/s139/tm-putstring-trace.json`), модели железа сброса в эмуляторе
+([`emulator/tm_exit_probe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/tm_exit_probe.py), трассировка `reports/s139/tm-putstring-trace.json`), модели железа сброса в эмуляторе
 нет. Сторожевой таймер в выпускной прошивке отключён (функции suspend/resume watchdog пустые). Проверить
 `tm_exit(-1)` можно только на камере отдельным пробным приложением; худший ожидаемый исход — зависание до снятия
 батареи. Без согласия владельца не делается (ОТКРЫТО).

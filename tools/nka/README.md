@@ -66,6 +66,6 @@ PC.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\tools\nka\` — the originals of the components (the
-  generated [`bt/hidh926_blob.h`](bt/hidh926_blob.h) references this path), and `Z:\proshivka\mv10\apps\nes146\`
+- workspace: [`mv10/tools/nka`](./) — the originals of the components (the
+  generated [`bt/hidh926_blob.h`](bt/hidh926_blob.h) references this path), and [`Z:\proshivka\mv10\apps\nes146\`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps/nes146)
   — the S146 kit; copies taken 2026-12-06; the file date range is 2026-11-12 … 2026-11-14.

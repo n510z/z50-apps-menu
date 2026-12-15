@@ -2,7 +2,7 @@
 
 [Русская версия](m1-menu-static-report.ru.md)
 
-> Archival document. Original: Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md, 2026-12-04.
+> Archival document. Original: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/REPORT-RU.md), 2026-12-04.
 
 Date: 2026-12-04. Officer: M1. Image: `<workspace>\emulator\firmware\extracted\z50-eg-stock.bin`
 (31 404 090 bytes, base `0x10020000`, offset = address − 0x10020000). All addresses are confirmed
@@ -275,4 +275,4 @@ screens — check with a run before mass use [HYP]. Slot 0 = an empty placeholde
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not included in the repository).
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not included in the repository).

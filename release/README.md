@@ -3,8 +3,7 @@
 [Русская версия](README.ru.md)
 
 There are no firmware images in the git tree — and there will not be. The single large
-deliverable of this repository, the **WO-A1** image (`EG1630WO-A1.BIN`), ships as a GitHub
-Release asset. It is built by [`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) from an exact `EG1630WO.BIN`
+deliverable of this repository, the **WO-A1** image (`EG1630WO-A1.BIN`), is unpublished. It is built by [`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) from an exact `EG1630WO.BIN`
 base; the tree keeps the builder, the stand, the metadata and the logs, but not the image
 itself.
 

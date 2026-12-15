@@ -6,7 +6,7 @@ WO-A1 is the minimal fix candidate for the Apps-row "white field": exactly one B
 retargeted to an appended early-label routine (+144 B). The full write-up —
 [docs/wo-a1-early-label.md](../docs/wo-a1-early-label.md); the release rules —
 [release/README.md](../release/README.md). The `EG1630WO-A1.BIN` image itself is not stored
-in the tree — it is built by the builder and shipped as a GitHub Release asset.
+in the tree — it can be built locally and has not been released.
 
 ## Files
 
@@ -47,5 +47,5 @@ the image was never flashed; the decision on flashing is still open.**
 
 ## Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\` — all files
+- workspace: [`isledovania/2026-12-04-menu-ext/w1-apps-early-label`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md) — all files
   of this folder (2026-12-04), including the built image.

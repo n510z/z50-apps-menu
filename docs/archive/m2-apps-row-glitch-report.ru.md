@@ -2,7 +2,7 @@
 
 [English version](m2-apps-row-glitch-report.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\REPORT-RU.md, 2026-12-04.
+> Архивный документ. Первоисточник: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md), 2026-12-04.
 
 
 Дата: 2026-12-04. Агент M2. Прошивка на камере — цепочка до WO (`<workspace>\mv10\apps\out\usbw\EG1630WO.BIN`).
@@ -193,4 +193,4 @@ put('rows', rows + struct.pack('<7I', slot, 0xffff, 0xffff, 1, 0x1201, 0x818, ro
 
 ## Первоисточники
 
-- `<workspace>` — рабочее пространство исследований `Z:\proshivka` (в репозиторий не входит); `<tmp>` — временный каталог рабочей станции `C:\tmp`.
+- `<workspace>` — рабочее пространство исследований [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.ru.md) (в репозиторий не входит); `<tmp>` — временный каталог рабочей станции `C:\tmp`.

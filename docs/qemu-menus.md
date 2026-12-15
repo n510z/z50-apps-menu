@@ -94,7 +94,7 @@ the NKAAPP loader never runs even though `SNAKE.NKA` is on the card [QEMU].
    test before `OPEN_MENU`/`MENU_EVENT`; then set it with a diagnostic override (as `mode:=1`
    safely held in run 6).
 3. After the menu opens — pages: deliver `OPEN_MENU` → the frame-size page → compare the QEMU
-   frame with the camera frame (`remote-camera/n4.png`). Only then can the "white field" be
+   frame with the camera frame ([`remote-camera/n4.png`](../images/remote-camera/n4.png)). Only then can the "white field" be
    hunted in the emulator.
 4. No QEMU rebuild is required: all blockers are in the firmware state and the MCU answer
    models [QEMU].

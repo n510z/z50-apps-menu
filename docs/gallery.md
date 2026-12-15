@@ -325,9 +325,9 @@ The 4-row status bar is split off by the sprite 0 hit. A host stand of the core.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — the full camera frame series of
+- workspace: [`mv10/apps/out/remote-camera`](../images/remote-camera/) — the full camera frame series of
   2026-11-16 (six byte-identical duplicates were not copied: `n3.png` = `n1-menu-end.png`,
   `k3-up.png` = `k1-menu.png`, `k8-left.png` = `t1-menu.png` = `k6-right.png`,
   `w1-fee9-tap.png` = `t2-tap.png`, `w4-pinch.png` = `n9-after-exit.png`; sha256 check
   2026-12-06).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — the QEMU run frames and logs.
+- workspace: [`isledovania/2026-12-04-menu-ext`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.md) — the QEMU run frames and logs.

@@ -2,7 +2,7 @@
 
 [English version](m1-menu-static-report.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md, 2026-12-04.
+> Архивный документ. Первоисточник: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/REPORT-RU.md), 2026-12-04.
 
 
 Дата: 2026-12-04. Офицер: M1. Образ: `<workspace>\emulator\firmware\extracted\z50-eg-stock.bin`
@@ -276,4 +276,4 @@ FUN_1041a43c; отдельной «таблицы вкладок» не найд
 
 ## Первоисточники
 
-- `<workspace>` — рабочее пространство исследований `Z:\proshivka` (в репозиторий не входит).
+- `<workspace>` — рабочее пространство исследований [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.ru.md) (в репозиторий не входит).

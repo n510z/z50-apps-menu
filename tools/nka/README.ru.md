@@ -62,6 +62,6 @@ S146–S151; не сопровождаются. NES-картриджи на ка
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\tools\nka\` — оригиналы компонентов (на этот путь
-  ссылается сгенерированный [`bt/hidh926_blob.h`](bt/hidh926_blob.h)), и `Z:\proshivka\mv10\apps\nes146\` —
+- workspace: [`mv10/tools/nka`](./) — оригиналы компонентов (на этот путь
+  ссылается сгенерированный [`bt/hidh926_blob.h`](bt/hidh926_blob.h)), и [`Z:\proshivka\mv10\apps\nes146\`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps/nes146) —
   комплект S146; копии сняты 2026-12-06; диапазон дат файлов 2026-11-12 … 2026-11-14.

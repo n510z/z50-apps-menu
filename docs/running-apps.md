@@ -61,9 +61,9 @@ the core (`nes_host.c`, the `test_nes_host.py` test).*
   clients of the ext-loader mailbox (the "Video LUT" page in the menu).
 - **SAPP** (`out/sapp/SAPP*.BIN` — boot/diagnostic modules of the second flash part, not NKA) →
   **z50-sapp**.
-- The Linux side of menus (the replacement-OS menu renderer `линукс/menu_render_linux.go`:
+- The Linux side of menus (the replacement-OS menu renderer [`линукс/menu_render_linux.go`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/menu_render_linux.go):
   the accent cursor, redrawing only changed rows, LCD 720×480 chroma pairs) → **z50-linux**.
-  All of its NKA diagnostics apps live there too (`линукс/nka/`): `card.c` (see the table
+  All of its NKA diagnostics apps live there too ([`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka)): `card.c` (see the table
   above), `touch_capture.c`, `lcdref.c`, `wifi_snapshot.c`, `h264_trace.c`, `power_trace.c`,
   `input_capture.c` — [линукс/nka in z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.md).
 - USB tooling (`z50_console.py`, `z50_remote.py`, `z50_nka_state.py`) → **z50-firmware-re**;

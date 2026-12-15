@@ -45,5 +45,5 @@ python -I -B test_ext_loader.py
 
 ## Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m4-ext-loader\` — all files of
+- workspace: [`isledovania/2026-12-04-menu-ext/m4-ext-loader`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/REPORT-RU.md) — all files of
   this folder (2026-12-04), the `REPORT-RU.md` report.

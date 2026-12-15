@@ -151,9 +151,9 @@ ARM926).
 
 ## Provenance
 
-- workspace: `git\docs\06-apps-platform\01-nka-format-and-loader.md` — the applications-platform
+- workspace: [`git\docs\06-apps-platform\01-nka-format-and-loader.md`](01-nka-format-and-loader.md) — the applications-platform
   chapter this document was adapted from.
-- workspace: `emulator\tools\` — the series' builders (`build_open_gate_s13x.py`,
+- workspace: [`emulator\tools\`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/emulator/tools) — the series' builders (`build_open_gate_s13x.py`,
   `build_nka.py`).
-- workspace: `mv10\docs\07` — the older document with the historical "44 bytes" mistake
+- workspace: [`mv10\docs\07`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/07-APPS-AND-FIRMWARE-DEV-RU.md) — the older document with the historical "44 bytes" mistake
   (see § 2).

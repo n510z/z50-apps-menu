@@ -37,6 +37,6 @@
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — подпапки
+- workspace: [`isledovania/2026-12-04-menu-ext`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.ru.md) — подпапки
   [`m4-ext-loader/`](m4-ext-loader/), [`w1-apps-early-label/`](w1-apps-early-label/); копии сняты 2026-12-06; даты файлов
   2026-12-04.

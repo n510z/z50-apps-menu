@@ -40,5 +40,5 @@ clone sits at the top level of [`tools/`](../) (see [tools/README.md](../README.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — the [`m4-ext-loader/`](m4-ext-loader/),
+- workspace: [`isledovania/2026-12-04-menu-ext`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.md) — the [`m4-ext-loader/`](m4-ext-loader/),
   [`w1-apps-early-label/`](w1-apps-early-label/) subfolders; copies taken 2026-12-06; file dates 2026-12-04.

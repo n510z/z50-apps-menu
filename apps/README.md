@@ -40,6 +40,6 @@ arm-none-eabi-gcc ... -nostdlib -mword-relocations   # see docs/apps-platform.md
 
 ## Provenance
 
-- workspace: `mv10\apps\` (the series' applications, 2026-10…2026-12) and
+- workspace: [`mv10\apps\`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps) (the series' applications, 2026-10…2026-12) and
   `git\src\tools\nka\loader.c` — the primary source of `loader.c`. The app files carry
   `SPDX-License-Identifier: GPL-3.0-or-later` headers.

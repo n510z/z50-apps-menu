@@ -24,7 +24,7 @@ Only files change: drop an app in — a row appears; delete it — the row disap
 
 Correction to earlier beliefs: the NKA1 header is **52 bytes, not 44**
 (`struct.calcsize('<IHHIIIIIIHH16s') == 52`; confirmed by the loader code and the builder; the
-old documents [`APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 and `mv10/docs/07` were wrong). The 22 bytes of the base
+old documents [`APPS-PLATFORM-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/APPS-PLATFORM-RU.md) §2 and [`mv10/docs/07`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/07-APPS-AND-FIRMWARE-DEV-RU.md) were wrong). The 22 bytes of the base
 header cannot hold a 20–24-character name + flags + default argument + version, so an "extended
 header" was chosen: an **EXT1** block right after the header, `hdr_size = 128`. The scan reads
 only the first 128 bytes of the file — no seek needed (`app_api_t` has none, sequential reads
@@ -182,6 +182,6 @@ re-run), `out/` — HELLO.NKA, AA.NKA, BB.NKA, VDLAB.NKA.
 
 ## Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m4-ext-loader\` — the
+- workspace: [`isledovania/2026-12-04-menu-ext/m4-ext-loader`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/REPORT-RU.md) — the
   sub-investigation M4 report (`REPORT-RU.md`) and the primary sources of every file of this
   prototype.

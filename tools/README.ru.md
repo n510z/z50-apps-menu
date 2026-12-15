@@ -48,7 +48,7 @@ python -I -B -X utf8 ram_probe.py --emulator-dir <эмулятор> --firmware <
 
 ## Первоисточники
 
-- workspace: `C:\tmp\z50-r3\work\coord\` — папка, с которой сняты копии `page.py`, `roots.py`,
+- workspace: [`coord`](./) — папка, с которой сняты копии `page.py`, `roots.py`,
   `openers.py`, `ram_probe.py` (2026-12-04).
 - Стенд под-исследования M2 (`m2_stand.py`) в репозиторий не копировался —
-  workspace: `C:\tmp\z50-r3\work\m2-apps-row-glitch\`.
+  workspace: [`m2-apps-row-glitch`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md).

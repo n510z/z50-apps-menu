@@ -2,7 +2,7 @@
 
 [Русская версия](10-vdlab.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\docs\10-VDLAB-RU.md, 2026-11-15.
+> Archival document. Original: [`Z:\proshivka\mv10\docs\10-VDLAB-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/10-VDLAB-RU.md), 2026-11-15.
 
 Date: 2026-11-15 (V2; V1 of 2026-11-14 was closed after an external check; the camera session of 2026-11-15
 tested S146 and found its last defect → S147-USBW). Evidence classes — as in
@@ -11,7 +11,7 @@ tested S146 and found its last defect → S147-USBW). Evidence classes — as in
 Components: the application **VDLAB 2** (video modes, an auto-ladder for the encoder maximum, launching an NKA from the card,
 RAM tools, the **USB BRIDGE screen** — controlling the camera from a PC without manual figures), the firmware patch
 **S147-USBW** (RAM writing FEE3 and a function call FEE4 over USB) and the PC console `z50_console.py`.
-Everything is built in `mv10/apps`; nothing outside `mv10` was changed.
+Everything is built in [`mv10/apps`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps); nothing outside `mv10` was changed.
 
 ## Camera session 2026-11-15 (S146 on the camera, VDLAB 2 with the USB screen open)
 
@@ -121,7 +121,7 @@ with the S70R magic (0x53373052) from the S73 chain — by it one can see that t
 
 ## 4. The PC console `apps/usb/z50_console.py`
 
-The transport — `emulator/tools/z50_usb/z50_ptp.py` (Windows WPD, unchanged). Response parsing
+The transport — [`emulator/tools/z50_usb/z50_ptp.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/z50_ptp.py) (Windows WPD, unchanged). Response parsing
 was fixed: `send()`/`write()` → `(код, параметры)`, the status in `params[0]`, the words in `params[1:5]`.
 
 ```

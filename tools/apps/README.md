@@ -65,8 +65,8 @@ of the repository.**
 
 ## Provenance
 
-- workspace: `Z:\proshivka\mv10\apps\` — the originals of the scripts and sources (the
+- workspace: [`mv10/apps`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps) — the originals of the scripts and sources (the
   file comments mention `nes146/`, [`usb/`](usb/), `fwpatch/`, `hwprobe/`, `vdlab/`, [`vtest/`](vtest/)),
   copies taken 2026-12-06; the file date range is 2026-11-13 … 2026-11-28.
-- workspace: `Z:\proshivka\isledovania\2026-11-24-socionext-lcd\` — the display register
+- workspace: [`isledovania/2026-11-24-socionext-lcd`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.md) — the display register
   log [`paneltest3/paneltest3_seq.h`](paneltest3/paneltest3_seq.h) was generated from.

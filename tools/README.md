@@ -48,7 +48,7 @@ python -I -B -X utf8 ram_probe.py --emulator-dir <emulator> --firmware <EG1630WO
 
 ## Provenance
 
-- workspace: `C:\tmp\z50-r3\work\coord\` — the folder the copies of `page.py`, `roots.py`,
+- workspace: [`coord`](./) — the folder the copies of `page.py`, `roots.py`,
   `openers.py`, `ram_probe.py` were taken from (2026-12-04).
 - The sub-investigation M2 stand (`m2_stand.py`) was not copied into the repository —
-  workspace: `C:\tmp\z50-r3\work\m2-apps-row-glitch\`.
+  workspace: [`m2-apps-row-glitch`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md).

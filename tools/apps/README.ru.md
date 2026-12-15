@@ -63,8 +63,8 @@ NKA-приложений серии исследований 2026-11 (сборк
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\mv10\apps\` — оригиналы скриптов и исходников (в комментариях
+- workspace: [`mv10/apps`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps) — оригиналы скриптов и исходников (в комментариях
   файлов упоминаются `nes146/`, [`usb/`](usb/), `fwpatch/`, `hwprobe/`, `vdlab/`, [`vtest/`](vtest/)),
   копии сняты 2026-12-06; диапазон дат файлов 2026-11-13 … 2026-11-28.
-- workspace: `Z:\proshivka\isledovania\2026-11-24-socionext-lcd\` — журнал регистров
+- workspace: [`isledovania/2026-11-24-socionext-lcd`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/README.ru.md) — журнал регистров
   дисплея, из которого сгенерирован [`paneltest3/paneltest3_seq.h`](paneltest3/paneltest3_seq.h).

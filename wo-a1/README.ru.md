@@ -6,7 +6,7 @@ WO-A1 — минимальный кандидат исправления «бе�
 перенаправлена на дописанную процедуру ранних подписей (+144 Б). Документ с полным разбором —
 [docs/wo-a1-early-label.ru.md](../docs/wo-a1-early-label.ru.md); правила выпуска —
 [release/README.ru.md](../release/README.ru.md). Сам образ `EG1630WO-A1.BIN` в дереве не
-хранится — он собирается сборщиком и выкладывается ассетом GitHub Release.
+хранится — он собирается сборщиком и не опубликован в Releases.
 
 ## Файлы
 
@@ -47,5 +47,5 @@ python -I -B ../release/make_release.py --asset <выходная папка>/EG
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\` — все файлы
+- workspace: [`isledovania/2026-12-04-menu-ext/w1-apps-early-label`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md) — все файлы
   этой папки (2026-12-04), включая собранный образ.

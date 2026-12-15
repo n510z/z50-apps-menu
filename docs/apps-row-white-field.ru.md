@@ -116,9 +116,9 @@
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\emulator\tools\build_safe.py` — журнал правок сборок серии
+- workspace: [`emulator/tools/build_safe.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_safe.py) — журнал правок сборок серии
   (строки 58–66 и 202–206: записи S12/S13 о дефекте и исправлении).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m2-apps-row-glitch\` — отчёт
+- workspace: [`isledovania/2026-12-04-menu-ext/m2-apps-row-glitch`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md) — отчёт
   под-исследования M2.
-- workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — кадры камеры 2026-11-16
+- workspace: [`mv10/apps/out/remote-camera`](../images/remote-camera/) — кадры камеры 2026-11-16
   (`n4`, `n5`, `n6` и вся серия n-кадров).

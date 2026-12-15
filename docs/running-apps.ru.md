@@ -60,9 +60,9 @@ Host-стенд ядра (`nes_host.c`, тест `test_nes_host.py`).*
   почтового ящика ext-loader (страница «Video LUT» в меню).
 - **SAPP** (`out/sapp/SAPP*.BIN` — загрузочные/диагностические модули второй части флеша,
   не NKA) → **z50-sapp**.
-- Linux-сторона меню (рендер меню замены ОС `линукс/menu_render_linux.go`: курсор-акцент,
+- Linux-сторона меню (рендер меню замены ОС [`линукс/menu_render_linux.go`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/menu_render_linux.go): курсор-акцент,
   перерисовка только изменённых строк, пары хромы LCD 720×480) → **z50-linux**. Там же все
-  NKA-приложения диагностики Linux (`линукс/nka/`): `card.c` (см. таблицу выше),
+  NKA-приложения диагностики Linux ([`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka)): `card.c` (см. таблицу выше),
   `touch_capture.c`, `lcdref.c`, `wifi_snapshot.c`, `h264_trace.c`, `power_trace.c`,
   `input_capture.c` — [линукс/nka в z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.ru.md).
 - USB-инструменты (`z50_console.py`, `z50_remote.py`, `z50_nka_state.py`) → **z50-firmware-re**;

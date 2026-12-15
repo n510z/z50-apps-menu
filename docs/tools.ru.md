@@ -22,7 +22,7 @@
 
 ## 2. Чтение ОЗУ меню на живой камере (USB, без прошивки)
 
-Консоль: `mv10/apps/usb/z50_console.py` (документирована в **z50-firmware-re**). Чтения FEE0/FEE1/FEE2
+Консоль: [`mv10/apps/usb/z50_console.py`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/usb/z50_console.py) (документирована в **z50-firmware-re**). Чтения FEE0/FEE1/FEE2
 работают на прошивке S70R-линейки уже стоящей на камере; запись FEE3/вызов FEE4 требуют
 S148-USBW.
 
@@ -63,7 +63,7 @@ python -I -B -X utf8 ram_probe.py --settle 40 --out ram-probe.json
 |---|---|---|
 | [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | настоящий ранний хук образа WO-A1 + родное продолжение S13; SET_TEXT — рекордер | 9/9 ([`wo-a1/stand.log`](../wo-a1/stand.log)) |
 | [`ext-loader/test_ext_loader.py`](../ext-loader/test_ext_loader.py) | код [`ext_loader.c`](../ext-loader/ext_loader.c) (кросс-gcc) в Unicorn Cortex-A15, все службы прошивки — подставки | 20/20, 147 проверок ([`ext-loader/COORD-rerun-stand.log`](../ext-loader/COORD-rerun-stand.log)) |
-| стенд M2 (в репозиторий не скопирован; см. «Первоисточники») | S138-обёртка инициализации страницы, случаи A–D | см. [apps-row-white-field.ru.md](apps-row-white-field.ru.md), § 3 |
+| [Стенд M2](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/m2_stand.py) | S138-обёртка инициализации страницы, случаи A–D | см. [apps-row-white-field.ru.md](apps-row-white-field.ru.md), § 3 |
 
 Паттерн стендов: код исполняется нативно, службы прошивки заменяются записывающими заглушками,
 фикстуры проверяют баланс malloc/free и побочные эффекты. Без стокового образа (кроме случаев,
@@ -92,10 +92,9 @@ python -I -B -X utf8 ram_probe.py --settle 40 --out ram-probe.json
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\emulator\tools\` — сборщики серии (`build_safe.py`,
+- workspace: [`emulator/tools`](https://github.com/n510z/z50-qemu-emulator/tree/main/workspace-2026-12-16/tools) — сборщики серии (`build_safe.py`,
   `build_open_gate_s13x.py`, `build_nka.py`) и модули `video_profiles_lab`,
   `z30_extensions.patch`.
-- workspace: `C:\tmp\z50-r3\work\coord\` — копии, с которых сняты файлы `tools/` этого
+- workspace: [`coord`](../tools/) — копии, с которых сняты файлы `tools/` этого
   репозитория.
-- workspace: `C:\tmp\z50-r3\work\m2-apps-row-glitch\m2_stand.py` — стенд M2 (в репозиторий
-  не скопирован).
+- workspace: [`m2_stand.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/m2_stand.py) — стенд M2 в общем архиве.

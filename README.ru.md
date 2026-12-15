@@ -1,5 +1,34 @@
 # z50-apps-menu — движок меню и запуск приложений с SD-карты (Nikon Z50)
 
+<!-- quick-start -->
+## Сборка приложения · Build an app
+
+| Русский | English |
+|---|---|
+| **HELLO.NKA.** Установите Python 3.12 и Arm GNU Toolchain (`arm-none-eabi-gcc` в PATH). Рядом с этим клоном нужны [z50-firmware-reconstruction](https://github.com/n510z/z50-firmware-reconstruction) и [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator) с такими же именами папок. | **HELLO.NKA.** Install Python 3.12 and Arm GNU Toolchain (`arm-none-eabi-gcc` on PATH). Place [z50-firmware-reconstruction](https://github.com/n510z/z50-firmware-reconstruction) and [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator) beside this clone, keeping those folder names. |
+| Результат — `out/HELLO.NKA`. Повторная сборка требует нового имени. Пример для совместимого загрузчика NKA в QEMU. Штатная прошивка Nikon его не запускает. | Output is `out/HELLO.NKA`. Use a new filename for another build. This example requires a compatible NKA loader in QEMU. Stock Nikon firmware cannot launch it. |
+| **Проверка меню.** Второму блоку нужны GCC для ПК и заголовки реконструкции. Ожидайте `HOST TEST: all checks passed`. | **Menu test.** The second block needs a host GCC and the reconstruction headers. Expect `HOST TEST: all checks passed`. |
+
+**PowerShell · из корня проекта / from the repository root**
+
+```powershell
+py -3.12 ../z50-qemu-emulator/workspace-2026-12-16/tools/build_nka.py hello --output out/HELLO.NKA
+```
+
+**M4 · тест / test**
+
+```powershell
+gcc -std=c11 -I../z50-firmware-reconstruction/include -Iext-loader ext-loader/ext_manifest.c ext-loader/test_ext_manifest_host.c -o menu-test.exe
+.\menu-test.exe
+```
+
+**RU** · [Запуск NKA](docs/running-apps.ru.md) · [Формат](docs/apps-platform.ru.md) · [Загрузчик](docs/ext-loader.ru.md)
+
+**EN** · [Launch NKA](docs/running-apps.md) · [Format](docs/apps-platform.md) · [Loader](docs/ext-loader.md)
+
+[Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.ru.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.ru.md)
+<!-- /quick-start -->
+
 [English version](README.md)
 
 > **[Поддержать проект](https://donatr.ee/zondst/)** · Разработка заняла почти два месяца. Ваша поддержка поможет продолжить исследования Nikon Z50, тестировать новые функции на камере и выпускать обновления.
@@ -48,7 +77,7 @@
 | [docs/roadmap.ru.md](docs/roadmap.ru.md) | Порядок проверки на камере, открытые вопросы, ещё не принятые решения |
 | [docs/gallery.ru.md](docs/gallery.ru.md) | **Галерея кадров**: все изображения репозитория с подписями (камера 2026-11-16, QEMU 2026-12-04) |
 | [docs/archive/](docs/archive/README.ru.md) | архив исходных отчётов исследований: дословные русские оригиналы и полные английские переводы (адреса, журналы экспериментов, пробы) |
-| [wo-a1/](wo-a1/README.ru.md) | Сборщик + стенд Unicorn + JSON + журналы прогона WO-A1; сам образ — ассет GitHub Release ([release/](release/README.ru.md)) |
+| [wo-a1/](wo-a1/README.ru.md) | Сборщик + стенд Unicorn + JSON + журналы прогона WO-A1; образ не опубликован ([release/](release/README.ru.md)) |
 | [ext-loader/](ext-loader/README.ru.md) | Исходники прототипа [`ext_loader.c`](ext-loader/ext_loader.c), [`ext_manifest.c`](ext-loader/ext_manifest.c), [`ext_mail.h`](ext-loader/ext_mail.h), тесты (20/20), примеры `.NKA` |
 | [apps/](apps/README.ru.md) | Малые исходники приложений и загрузчика: [`loader.c`](apps/loader.c), [`snake_main.c`](apps/snake_main.c), [`hello.c`](apps/hello.c), [`vdlab.c`](apps/vdlab.c), заголовки |
 | [tools/](tools/README.ru.md) | Инструменты разбора меню (клоны инструментов исследовательской серии, 2026-12-04) |
@@ -56,7 +85,7 @@
 | [tools/nka/](tools/nka/README.ru.md) | Исходники компонентов NKA: звук [`z50_audio.h`](tools/nka/z50_audio.h), Bluetooth HID-хост ARM926 ([`bt/`](tools/nka/bt/)), ядро NES с host-тестами ([`nes/`](tools/nka/nes/)), комплект S146 ([`nes146/nes/`](tools/nka/nes146/nes/)) |
 | [tools/research/](tools/research/README.ru.md) | Стенды под-исследований M4 и W1 серии 2026-12-04 ([`m4-ext-loader/`](tools/research/m4-ext-loader/), [`w1-apps-early-label/`](tools/research/w1-apps-early-label/)) |
 | [images/](images/README.ru.md) | Кадры настоящей камеры ([`remote-camera/`](images/remote-camera/), 2026-11-16), кадры QEMU ([`qemu/`](images/qemu/)), касания ([`apps-ui/`](images/apps-ui/)) — иллюстрированный указатель |
-| [release/](release/README.ru.md) | Правила выпуска: образ WO-A1 как ассет GitHub Release, [`make_release.py`](release/make_release.py) |
+| [release/](release/README.ru.md) | Подготовка локальной сборки WO-A1, [`make_release.py`](release/make_release.py) |
 
 ## Как это работает — в двух словах
 
@@ -71,7 +100,7 @@
 - **WO-A1** — минимальный кандидат исправления строки `Apps: SNAKE.NKA`: перенаправление одной
   команды BL на дописанную процедуру, заполняющую слоты `0x3d/0x3e/0x3f`, пока они пусты.
   sha256 `aed06ed4dcc32881b6512f4e25bc991e88dc9e57aae994d5984cac0688849cc7`. **Не прошивался;
-  решение о прошивке ещё не принято.** Ассет релиза и сборка — [release/](release/README.ru.md).
+  решение о прошивке ещё не принято.** Описание сборки — [release/](release/README.ru.md).
 - **Загрузчик-расширение** (прототип, Unicorn 20/20): `A:\APPS\*.NKA` → строки меню; резидентное
   приложение получает новые аргументы через «почтовый ящик» без перезапуска. Скан **нельзя**
   делать в инициализации страницы, которая показывает строки (подписи опоздают — то же правило).
@@ -166,7 +195,7 @@ WO-A1) — см. разделы соответствующих документ�
   привязок), Capstone (BSD-3) — используются при сборке и на стендах, в дерево репозитория
   не входят.
 - Прошивка Nikon — собственность Nikon Corporation; сами образы прошивки (включая WO-A1) в
-  репозиторий не входят и распространяются только как ассет GitHub Release для исследований.
+  репозиторий не входят и в Releases не опубликованы.
 - Кадры и иллюстрации исследования (включая кадры, на которых виден интерьер комнаты)
   опубликованы под лицензией репозитория по решению сопровождающих проекта от 2026-12-06.
 
@@ -175,10 +204,14 @@ WO-A1) — см. разделы соответствующих документ�
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — первичные отчёты серии
-  (m1-menu-static, m2-apps-row-glitch, m3-qemu-menus, m4-ext-loader, w1-apps-early-label).
-- workspace: [`Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) — сводный
-  документ серии. Этот репозиторий — вычитанная и перекомпонованная копия для GitHub.
-- workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — полная серия кадров камеры
-  2026-11-16 (шесть побайтовых дублей не копировались, список —
-  [docs/gallery.ru.md](docs/gallery.ru.md)).
+[Сводка серии от 4 декабря](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) · [Папки опытов](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.ru.md) · [Кадры реальной камеры](images/remote-camera/) · [Галерея с пояснениями](docs/gallery.ru.md)
+
+| Опыт | Первоисточник | Данные и инструменты |
+|---|---|---|
+| [M1](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static) | [Структура меню](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/REPORT-RU.md) | [страницы](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/pages.json) · [инициализация](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/init_table.json) · [скрипт](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/menu_pages.py) |
+| [M2](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch) | [Пустая строка Apps](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/REPORT-RU.md) | [стенд Unicorn](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/m2_stand.py) · [анализ](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m2-apps-row-glitch/zat.py) |
+| [M3](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus) | [Шесть прогонов QEMU](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/REPORT-RU.md) | [17 кадров эмулятора](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/frames) · [скрипт](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/menu_probe5.py) · журналы [1](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run1-console.log) [2](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run2-console.log) [3](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run3-console.log) [4](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run4-console.log) [5](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run5-console.log) [6](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m3-qemu-menus/probe-run6-console.log) |
+| [M4](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader) | [Загрузчик с SD](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/REPORT-RU.md) | [пример меню](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/MENU.TXT) · [20 тестов](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/COORD-rerun-stand.log) · [стенд](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m4-ext-loader/test_ext_loader.py) |
+| [W1](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label) | [Ранняя подпись WO-A1](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md) | [стенд](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/stand.log) · [WO](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/ram-probe.json) · [WO-A1](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/ram-probe-a1.json) |
+
+M3 показывает экран эмулятора. WO-A1 проверяли на стенде и в QEMU. На камеру этот образ не устанавливали.
