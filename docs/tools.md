@@ -11,10 +11,10 @@ repository; this page covers their use in the menu context.
 
 | Tool | Run | What it does |
 |---|---|---|
-| `tools/page.py` | `python -I -B page.py <image> 0xd5 0xd6 [--brief]` | page dump by id: descriptor `0x11d87f74 + id*24`, rows (slot/flags/icon/id), OK/◀ records from the event tables |
-| `tools/roots.py` | `python -I -B roots.py <image>` | menu roots: pages opening ≥6 subpages via the generic `0x1041ce21` handler (page id in the event param) |
-| `tools/openers.py` | `python -I -B openers.py <image> [id...]` | who opens page X, with which handler |
-| `tools/menu_pages.py` | `python -I -B -X utf8 menu_pages.py <image>` | full scan: 405 descriptors, 930 registry nodes, type/flag histograms (the series' result — `pages.json`) |
+| [`tools/page.py`](../tools/page.py) | `python -I -B page.py <image> 0xd5 0xd6 [--brief]` | page dump by id: descriptor `0x11d87f74 + id*24`, rows (slot/flags/icon/id), OK/◀ records from the event tables |
+| [`tools/roots.py`](../tools/roots.py) | `python -I -B roots.py <image>` | menu roots: pages opening ≥6 subpages via the generic `0x1041ce21` handler (page id in the event param) |
+| [`tools/openers.py`](../tools/openers.py) | `python -I -B openers.py <image> [id...]` | who opens page X, with which handler |
+| [`tools/menu_pages.py`](../tools/menu_pages.py) | `python -I -B -X utf8 menu_pages.py <image>` | full scan: 405 descriptors, 930 registry nodes, type/flag histograms (the series' result — `pages.json`) |
 
 Example `page.py` output for the frame-size page (stock): rows with flags `0x1001` and icons
 `0x8xx`; row 4 (frame size) has an OK record `0x270` with the `0x1041ce21` handler and the page
@@ -62,8 +62,8 @@ tables `0xc2011538`, flash controls (`0x11d471a0`, `0x11d8936c`). The series' re
 
 | Stand | What it executes | Result |
 |---|---|---|
-| `wo-a1/test_apps_early_label.py` | the real early hook of the WO-A1 image + the native S13 continuation; SET_TEXT — a recorder | 9/9 (`wo-a1/stand.log`) |
-| `ext-loader/test_ext_loader.py` | `ext_loader.c` code (cross-gcc) in a Unicorn Cortex-A15, every firmware service stubbed | 20/20, 147 checks (`ext-loader/COORD-rerun-stand.log`) |
+| [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | the real early hook of the WO-A1 image + the native S13 continuation; SET_TEXT — a recorder | 9/9 ([`wo-a1/stand.log`](../wo-a1/stand.log)) |
+| [`ext-loader/test_ext_loader.py`](../ext-loader/test_ext_loader.py) | [`ext_loader.c`](../ext-loader/ext_loader.c) code (cross-gcc) in a Unicorn Cortex-A15, every firmware service stubbed | 20/20, 147 checks ([`ext-loader/COORD-rerun-stand.log`](../ext-loader/COORD-rerun-stand.log)) |
 | the M2 stand (not copied into the repository; see "Provenance") | the S138 page-init wrapper, cases A–D | see [apps-row-white-field.md](apps-row-white-field.md), § 3 |
 
 The stand pattern: the code executes natively, firmware services are replaced by recording
@@ -85,9 +85,9 @@ when the image hook itself is under test).
 
 | Repository | What lives there |
 |---|---|
-| **z50-firmware-re** | the USB transport, `z50_console.py`, `z50_remote.py`, the FEE0–FEE7 analysis |
+| **z50-firmware-re** | the USB transport, [`z50_console.py`](../tools/apps/usb/z50_console.py), [`z50_remote.py`](../tools/apps/usb/z50_remote.py), the FEE0–FEE7 analysis |
 | **z50-qemu-emulator** | the emulator, `z50_input.py`, `boot_health.py`, `session_z50.py` (used by `ram_probe.py`) |
-| **z50-linux** | `menu_render_linux.go` (the replacement-OS menu renderer), the NKA diagnostics `линукс/nka/` |
+| **z50-linux** | `menu_render_linux.go` (the replacement-OS menu renderer), the NKA diagnostics [`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka) |
 | **z50-open-gate** | the S135–S139 builders, LUTLAB, live |
 | **z50-cpu-perf** | performance counters (the same research series) |
 

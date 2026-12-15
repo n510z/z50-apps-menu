@@ -12,15 +12,15 @@
 
 | Приложение | Что делает | Исходник | На камере |
 |---|---|---|---|
-| **SNAKE** | Змейка: рисует в оверлей GUI поверх интерфейса, стрелки/OK/MENU; режим «без камеры» (suspend UI) | `apps/snake_main.c` (вход), `apps/snake_x.c`; ядро host-тестится отдельно | работает (S138/S140) |
-| **hello** | Минимальное приложение: проверка контура «собрал → загрузчик запустил» | `apps/hello.c` | контур проверен |
-| **VDLAB 2** | Видео-лаборатория: таблица режимов (битрейт/GOP), LADDER, экран RUN с собственным загрузчиком NKA (запуск любого `.NKA` с карты), RAM peek/dump/poke, USB-мост к ПК-консоли | `apps/vdlab.c` (1097 строк) | работает; экран RUN — на кадрах `n6/n7/n8` |
-| **VTEST** | Тестер битрейта/GOP живого видео: правит таблицу режимов `0x106459CC` в ОЗУ, CARD SPEED (128 МиБ запись), журнал `A:\VTEST.TXT` | `mv10/apps/vtest/vtest.c` | собиралась, стенд |
-| **NES** | Эмулятор NES (файлы `.NES` с карты) | `mv10/apps/nes146/nes/` (ядро крупное — не копировано) | работает (S140) |
-| **BTSCAN** | Проба Bluetooth: включает классический Bluetooth штатными запросами, поиск устройств (нашёл 8BitDo Pro 2), журнал на карту | `git/src/apps/btscan/btscan.c` + `build_btscan.py` | v5/v6 проверены 2026-11-13 |
+| **SNAKE** | Змейка: рисует в оверлей GUI поверх интерфейса, стрелки/OK/MENU; режим «без камеры» (suspend UI) | [`apps/snake_main.c`](../apps/snake_main.c) (вход), [`apps/snake_x.c`](../apps/snake_x.c); ядро host-тестится отдельно | работает (S138/S140) |
+| **hello** | Минимальное приложение: проверка контура «собрал → загрузчик запустил» | [`apps/hello.c`](../apps/hello.c) | контур проверен |
+| **VDLAB 2** | Видео-лаборатория: таблица режимов (битрейт/GOP), LADDER, экран RUN с собственным загрузчиком NKA (запуск любого `.NKA` с карты), RAM peek/dump/poke, USB-мост к ПК-консоли | [`apps/vdlab.c`](../apps/vdlab.c) (1097 строк) | работает; экран RUN — на кадрах `n6/n7/n8` |
+| **VTEST** | Тестер битрейта/GOP живого видео: правит таблицу режимов `0x106459CC` в ОЗУ, CARD SPEED (128 МиБ запись), журнал `A:\VTEST.TXT` | [`mv10/apps/vtest/vtest.c`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/vtest/vtest.c) | собиралась, стенд |
+| **NES** | Эмулятор NES (файлы `.NES` с карты) | [`mv10/apps/nes146/nes/`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps/nes146/nes) (ядро крупное — не копировано) | работает (S140) |
+| **BTSCAN** | Проба Bluetooth: включает классический Bluetooth штатными запросами, поиск устройств (нашёл 8BitDo Pro 2), журнал на карту | `git/src/apps/btscan/btscan.c` + [`build_btscan.py`](../tools/apps/build_btscan.py) | v5/v6 проверены 2026-11-13 |
 | **HWPROBE** | Аппаратная перепись (таблицы режимов, регистры) — «пробы 2–4» из истории проекта | `git/src/apps/hwprobe/` | работал |
 | **ENCTEST** | Пробы кодировщика | `git/src/apps/enctest/` | работал (см. z50-h264-codec) |
-| **card** (линукс) | Диагностика чтения SD и журнализация из NKA-приложения: проверяет набор файлов `A:\Z50LINUX\NKATEST\` (размер+CRC32) и пишет отчёт `A:\Z5LOG000.TXT` — «карта читаема до загрузки Linux» | [`линукс/nka/card.c` в z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.ru.md) (сборка `линукс/nka/build.py` через `build_nka`) | стенд |
+| **card** (линукс) | Диагностика чтения SD и журнализация из NKA-приложения: проверяет набор файлов `A:\Z50LINUX\NKATEST\` (размер+CRC32) и пишет отчёт `A:\Z5LOG000.TXT` — «карта читаема до загрузки Linux» | [`линукс/nka/card.c` в z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.ru.md) (сборка [`линукс/nka/build.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/nka/build.py) через `build_nka`) | стенд |
 | **SUSTEST** | Проба `tk_sus_tsk`/`tk_rsm_tsk` (suspend/resume UI) | `git/src/tools/nka/sustest.c` | работал (S139/S140) |
 
 Кадры работы: `n6-app.png` (VDLAB, главное меню), `n7-app-down2.png` (курсор вниз),

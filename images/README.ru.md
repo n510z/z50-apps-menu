@@ -134,8 +134,8 @@ Control» и на «Качество видео».*
 
 *`t2-tap.png` — первая страница меню видеосъёмки в серии касаний (жёлтый курсор не виден);
 `t3-exit.png` — экран съёмки после выхода из меню; `tap-sheet.png` — контактный лист
-касаний (другой вариант листа `apps-ui/tap-sheet.png`); `t4-tap-play.png` — меню режима
-просмотра (другой вариант кадра `apps-ui/t4-tap-play.png`).*
+касаний (другой вариант листа [`apps-ui/tap-sheet.png`](apps-ui/tap-sheet.png)); `t4-tap-play.png` — меню режима
+просмотра (другой вариант кадра [`apps-ui/t4-tap-play.png`](apps-ui/t4-tap-play.png)).*
 
 ### Сводные листы
 
@@ -187,15 +187,15 @@ again.», мигающий «Err») публикуется один раз — �
 *`btscan-screen.png` (720×480) — экран приложения BTSCAN (сборка v7) в стенде Unicorn:
 Bluetooth включён из приложения, поиск завершён; в списке «8BITDO PRO 2» и безымянное
 устройство — модель ARM926 стенда «находит» два устройства; внизу подсказки кнопок
-▽=SELECT OK=PAIR MENU=EXIT. Стенд `tools/apps/test_btscan.py`. [UNI] На камере сборка
+▽=SELECT OK=PAIR MENU=EXIT. Стенд [`tools/apps/test_btscan.py`](../tools/apps/test_btscan.py). [UNI] На камере сборка
 v5 (2026-11-13) включала Bluetooth из приложения, поиск находил 8BitDo Pro 2; сопряжение
 не запускалось — [docs/archive/apps-dev-log.ru.md](../docs/archive/apps-dev-log.ru.md).*
 
 ## nes/ — ядро NES на host-стенде PC
 
-Кадры host-стенда ядра `tools/nka/nes/nes_core.c` (рендер — `nes_host.c`, тест
+Кадры host-стенда ядра [`tools/nka/nes/nes_core.c`](../tools/nka/nes/nes_core.c) (рендер — `nes_host.c`, тест
 `test_nes_host.py`), картридж — собственный `testrom.py`; ввод — байт пада NES из
-`tools/nka/bt/padmap.h` (отчёт Bluetooth-геймпада, привязки хранит NES.CFG).
+[`tools/nka/bt/padmap.h`](../tools/nka/bt/padmap.h) (отчёт Bluetooth-геймпада, привязки хранит NES.CFG).
 
 | Покой, 30 кадров | «Вправо», 37 кадров | «Вправо» 200, затем «влево» 9 | Кнопка A, 5 кадров |
 |---|---|---|---|

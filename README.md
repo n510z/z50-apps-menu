@@ -44,19 +44,19 @@ Honest status: the menu rows and running apps from the card are camera-confirmed
 | [docs/apps-platform.md](docs/apps-platform.md) | Application platform: NKA1 format (52 B), `app_api_t`, the `A:\SNAKE.NKA` loader (S138), application rules |
 | [docs/running-apps.md](docs/running-apps.md) | Gallery of runnable apps: SNAKE, VDLAB, NES, BTSCAN, HWPROBE, the card diagnostic; LUTLAB/live — see z50-open-gate |
 | [docs/qemu-menus.md](docs/qemu-menus.md) | Why menus do not open in QEMU (the «Err» error state); the MENU key path down to its last link |
-| [docs/tools.md](docs/tools.md) | Tools: `page.py`, `roots.py`, `ram_probe.py`, `menu_pages.py`, USB RAM reads `z50_console.py words C187BD58 6`, Unicorn stands |
+| [docs/tools.md](docs/tools.md) | Tools: [`page.py`](tools/page.py), [`roots.py`](tools/roots.py), [`ram_probe.py`](tools/ram_probe.py), [`menu_pages.py`](tools/menu_pages.py), USB RAM reads `z50_console.py words C187BD58 6`, Unicorn stands |
 | [docs/roadmap.md](docs/roadmap.md) | Camera verification order, open questions, decisions still open |
 | [docs/gallery.md](docs/gallery.md) | **Frame gallery**: every image of the repository with captions (camera 2026-11-16, QEMU 2026-12-04) |
 | [docs/archive/](docs/archive/README.md) | archive of the original research reports: verbatim Russian originals and full English translations (addresses, experiment logs, probes) |
 | [wo-a1/](wo-a1/README.md) | Builder + Unicorn stand + JSON + WO-A1 run logs; the image itself is a GitHub Release asset ([release/](release/README.md)) |
-| [ext-loader/](ext-loader/README.md) | Prototype sources `ext_loader.c`, `ext_manifest.c`, `ext_mail.h`, tests (20/20), sample `.NKA` files |
-| [apps/](apps/README.md) | Small app and loader sources: `loader.c`, `snake_main.c`, `hello.c`, `vdlab.c`, headers |
+| [ext-loader/](ext-loader/README.md) | Prototype sources [`ext_loader.c`](ext-loader/ext_loader.c), [`ext_manifest.c`](ext-loader/ext_manifest.c), [`ext_mail.h`](ext-loader/ext_mail.h), tests (20/20), sample `.NKA` files |
+| [apps/](apps/README.md) | Small app and loader sources: [`loader.c`](apps/loader.c), [`snake_main.c`](apps/snake_main.c), [`hello.c`](apps/hello.c), [`vdlab.c`](apps/vdlab.c), headers |
 | [tools/](tools/README.md) | Menu analysis tools (clones of the research-series tools, 2026-12-04) |
 | [tools/apps/](tools/apps/README.md) | Builders and Unicorn stands of the NKA applications of the 2026-11 series (S140–S156) and the application sources: BTSCAN, ENCTEST, LINUXAPP, PANELTEST, REGSNAP, the USB console, VTEST (62 files) |
-| [tools/nka/](tools/nka/README.md) | NKA component sources: the `z50_audio.h` sound, the ARM926 Bluetooth HID host (`bt/`), the NES core with host tests (`nes/`), the S146 kit (`nes146/nes/`) |
-| [tools/research/](tools/research/README.md) | Stands of the sub-investigations M4 and W1 of the 2026-12-04 series (`m4-ext-loader/`, `w1-apps-early-label/`) |
-| [images/](images/README.md) | Real-camera frames (`remote-camera/`, 2026-11-16), QEMU frames (`qemu/`), touch (`apps-ui/`) — an illustrated index |
-| [release/](release/README.md) | Release policy: the WO-A1 image as a GitHub Release asset, `make_release.py` |
+| [tools/nka/](tools/nka/README.md) | NKA component sources: the [`z50_audio.h`](tools/nka/z50_audio.h) sound, the ARM926 Bluetooth HID host ([`bt/`](tools/nka/bt/)), the NES core with host tests ([`nes/`](tools/nka/nes/)), the S146 kit ([`nes146/nes/`](tools/nka/nes146/nes/)) |
+| [tools/research/](tools/research/README.md) | Stands of the sub-investigations M4 and W1 of the 2026-12-04 series ([`m4-ext-loader/`](tools/research/m4-ext-loader/), [`w1-apps-early-label/`](tools/research/w1-apps-early-label/)) |
+| [images/](images/README.md) | Real-camera frames ([`remote-camera/`](images/remote-camera/), 2026-11-16), QEMU frames ([`qemu/`](images/qemu/)), touch ([`apps-ui/`](images/apps-ui/)) — an illustrated index |
+| [release/](release/README.md) | Release policy: the WO-A1 image as a GitHub Release asset, [`make_release.py`](release/make_release.py) |
 
 ## How it works — in brief
 
@@ -94,7 +94,7 @@ The VDLAB app running from the card: ![VDLAB](images/remote-camera/n6-app.png)
 After the app exits, the camera menu returns to its initial state:
 ![camera menu after exit](images/remote-camera/n9-after-exit.png)
 
-*The camera menu after exiting VDLAB (frame `n9-after-exit.png`): the interface is back in
+*The camera menu after exiting VDLAB (frame [`n9-after-exit.png`](images/remote-camera/n9-after-exit.png)): the interface is back in
 its initial state. Camera, 2026-11-16. [CAM]*
 
 The BTSCAN app (the Bluetooth probe) in the Unicorn stand — the application screen (build v7):
@@ -103,14 +103,14 @@ The BTSCAN app (the Bluetooth probe) in the Unicorn stand — the application sc
 
 *Bluetooth was switched on from the application, the inquiry finished: the list shows
 «8BITDO PRO 2» and a nameless device (the stand's ARM926 model "finds" two devices), the
-button hints at the bottom read ▽=SELECT OK=PAIR MENU=EXIT. The `tools/apps/test_btscan.py`
+button hints at the bottom read ▽=SELECT OK=PAIR MENU=EXIT. The [`tools/apps/test_btscan.py`](tools/apps/test_btscan.py)
 stand. [UNI] On the camera, build v5 (2026-11-13) switched Bluetooth on from the application
 and the search found the 8BitDo Pro 2; pairing was not run —
 [docs/archive/apps-dev-log.md](docs/archive/apps-dev-log.md).*
 
-The NES (Dendy) core from `tools/nka/nes/` on a PC host stand (`nes_host.c`, the
-`test_nes_host.py` test) with our own test cartridge (`testrom.py`); the input is the NES pad
-byte that `tools/nka/bt/padmap.h` builds from the Bluetooth gamepad report (the bindings are
+The NES (Dendy) core from [`tools/nka/nes/`](tools/nka/nes/) on a PC host stand ([`nes_host.c`](tools/nka/nes/nes_host.c), the
+[`test_nes_host.py`](tools/nka/nes/test_nes_host.py) test) with our own test cartridge ([`testrom.py`](tools/nka/nes/testrom.py)); the input is the NES pad
+byte that [`tools/nka/bt/padmap.h`](tools/nka/bt/padmap.h) builds from the Bluetooth gamepad report (the bindings are
 stored in NES.CFG). The repository contains no game — only the core and our own test
 cartridge:
 
@@ -130,12 +130,12 @@ All frames with captions — the gallery: [docs/gallery.md](docs/gallery.md) (ca
 - **[z50-open-gate](https://github.com/n510z/z50-open-gate/blob/main/README.md)** — Open Gate, LUTLAB, live apps; the
   S135–S139 builders;
 - **[z50-linux](https://github.com/n510z/z50-linux/blob/main/README.md)** — the Linux replacement OS; its menu renderer
-  (`menu_render_linux.go`) and the NKA diagnostics apps for Linux boot (`линукс/nka/`;
+  (`menu_render_linux.go`) and the NKA diagnostics apps for Linux boot ([`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka);
   `card.c` lives there — [../z50-linux/nka/README.md](https://github.com/n510z/z50-linux/blob/main/nka/README.md));
 - **[z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.md)** — the QEMU emulator used for the
   [QEMU] experiments;
 - **[z50-firmware-re](https://github.com/n510z/z50-firmware-re/blob/main/README.md)** — firmware analysis and the USB tooling
-  (`z50_console.py`, FEE0–FEE7);
+  ([`z50_console.py`](tools/apps/usb/z50_console.py), FEE0–FEE7);
 - **[z50-sapp](https://github.com/n510z/z50-sapp/blob/main/README.md)** — boot/diagnostic modules of the second flash part;
 - **[z50-ghidra](https://github.com/n510z/z50-firmware-re/blob/main/z50-ghidra/README.md)** — Ghidra projects and the search methodology;
 - **[z50-h264-codec](https://github.com/n510z/z50-h264-codec/blob/main/README.md)** — encoder probes (ENCTEST);
@@ -156,13 +156,13 @@ z50-firmware-re repository.
 This repository is published under a free license, **GNU GPL v3.0 or later**
 (`GPL-3.0-or-later`); the license text is the [LICENSE](LICENSE) file in the
 repository root. The license covers the own materials: the documentation, the
-sources of the menu engine and the applications (`apps/`, `ext-loader/`), the own
+sources of the menu engine and the applications ([`apps/`](apps/), [`ext-loader/`](ext-loader/)), the own
 tools, stands and stand data. Files without their own SPDX header are covered by
 the repository license.
 
 - Files carrying an `SPDX-License-Identifier: GPL-3.0-or-later` header keep it (59 files: the
-  sources in `apps/` and `ext-loader/`, the folders `tools/apps/`, `tools/nka/`, `tools/research/`, the file
-  `tools/menu_pages.py`); the header matches the repository license.
+  sources in [`apps/`](apps/) and [`ext-loader/`](ext-loader/), the folders [`tools/apps/`](tools/apps/), [`tools/nka/`](tools/nka/), [`tools/research/`](tools/research/), the file
+  [`tools/menu_pages.py`](tools/menu_pages.py)); the header matches the repository license.
 - Third-party components keep their own licenses: QEMU (GPL), Unicorn (GPLv2 / BSD-2 for the
   bindings), Capstone (BSD-3) — used at build and stand time, not part of the tree.
 - The Nikon firmware is owned by Nikon Corporation; the firmware images themselves (including
@@ -177,7 +177,7 @@ repositories and projects listed in the Credits section.
 
 - workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — the primary reports of the
   series (m1-menu-static, m2-apps-row-glitch, m3-qemu-menus, m4-ext-loader, w1-apps-early-label).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md` — the series
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) — the series
   summary document. This repository is a proof-read, reorganized copy for GitHub.
 - workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — the full camera frame series of
   2026-11-16 (six byte-identical duplicates not copied, the list —

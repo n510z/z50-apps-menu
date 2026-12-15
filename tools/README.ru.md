@@ -11,18 +11,18 @@
 | Папка | Что |
 |---|---|
 | [apps/](apps/README.ru.md) | сборщики и Unicorn-стенды NKA-приложений серии 2026-11 (S140–S156) и исходники приложений: BTSCAN, ENCTEST, LINUXAPP, PANELTEST, REGSNAP, USB-консоль, VTEST |
-| [nka/](nka/README.ru.md) | исходники компонентов NKA: звук `z50_audio.h`, Bluetooth HID-хост ARM926 (`bt/`), ядро NES с host-тестами (`nes/`), комплект S146 (`nes146/nes/`) |
-| [research/](research/README.ru.md) | стенды под-исследований M4 и W1 серии 2026-12-04 (`m4-ext-loader/`, `w1-apps-early-label/`) |
+| [nka/](nka/README.ru.md) | исходники компонентов NKA: звук [`z50_audio.h`](nka/z50_audio.h), Bluetooth HID-хост ARM926 ([`bt/`](nka/bt/)), ядро NES с host-тестами ([`nes/`](nka/nes/)), комплект S146 ([`nes146/nes/`](nka/nes146/nes/)) |
+| [research/](research/README.ru.md) | стенды под-исследований M4 и W1 серии 2026-12-04 ([`m4-ext-loader/`](research/m4-ext-loader/), [`w1-apps-early-label/`](research/w1-apps-early-label/)) |
 
 ## Файлы
 
 | Файл | Что делает |
 |---|---|
-| `page.py` | дамп страницы меню по id из образа: дескриптор `0x11d87f74 + id*24`, строки, записи OK/◀ |
-| `roots.py` | корни меню: страницы, открывающие ≥6 подстраниц через общий обработчик `0x1041ce21` |
-| `openers.py` | кто и каким обработчиком открывает заданную страницу |
-| `menu_pages.py` | полный скан образа: 405 дескрипторов, 930 узлов реестра, гистограммы (`pages.json`) |
-| `ram_probe.py` | чтение ОЗУ меню в QEMU (WO/WO-A1): дескрипторы, слоты, объекты, таблицы → JSON |
+| [`page.py`](page.py) | дамп страницы меню по id из образа: дескриптор `0x11d87f74 + id*24`, строки, записи OK/◀ |
+| [`roots.py`](roots.py) | корни меню: страницы, открывающие ≥6 подстраниц через общий обработчик `0x1041ce21` |
+| [`openers.py`](openers.py) | кто и каким обработчиком открывает заданную страницу |
+| [`menu_pages.py`](menu_pages.py) | полный скан образа: 405 дескрипторов, 930 узлов реестра, гистограммы (`pages.json`) |
+| [`ram_probe.py`](ram_probe.py) | чтение ОЗУ меню в QEMU (WO/WO-A1): дескрипторы, слоты, объекты, таблицы → JSON |
 
 ## Использование
 

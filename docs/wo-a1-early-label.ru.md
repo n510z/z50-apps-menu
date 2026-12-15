@@ -12,8 +12,8 @@
 | Результат | `EG1630WO-A1.BIN`, 31 429 822 Б; выпуск — ассет GitHub Release ([release/README.ru.md](../release/README.ru.md)) |
 | sha256 | `aed06ed4dcc32881b6512f4e25bc991e88dc9e57aae994d5984cac0688849cc7` |
 | CRC модуля | пересчитан, остаток 0 |
-| Стенд Unicorn | **9 из 9** (`test_apps_early_label.py`, журнал `stand.log`) |
-| QEMU | загрузка чистая, слот `0x3f` = «Apps: SNAKE.NKA» до открытия страницы (`ram-probe-a1.json`) |
+| Стенд Unicorn | **9 из 9** ([`test_apps_early_label.py`](../wo-a1/test_apps_early_label.py), журнал [`stand.log`](../wo-a1/stand.log)) |
+| QEMU | загрузка чистая, слот `0x3f` = «Apps: SNAKE.NKA» до открытия страницы ([`ram-probe-a1.json`](../wo-a1/ram-probe-a1.json)) |
 | **Камера** | **НЕ проверено. Образ никогда не прошивался; решение о прошивке ещё не принято.** |
 
 ## 1. Идея
@@ -76,18 +76,18 @@
 
 | Файл | Что |
 |---|---|
-| `wo-a1/build_apps_early_label.py` | сборщик (требует точное WO; проверяет ожидаемые байты перед правкой; запрещает перезапись результата) |
-| `wo-a1/test_apps_early_label.py` | стенд Unicorn, 9 проверок |
-| `wo-a1/EG1630WO-A1.json` | метаданные сборки: sha256, правки, прогон QEMU |
+| [`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) | сборщик (требует точное WO; проверяет ожидаемые байты перед правкой; запрещает перезапись результата) |
+| [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | стенд Unicorn, 9 проверок |
+| [`wo-a1/EG1630WO-A1.json`](../wo-a1/EG1630WO-A1.json) | метаданные сборки: sha256, правки, прогон QEMU |
 | `wo-a1/EG1630WO-A1.BIN` | сам образ (31 429 822 Б) — в дереве не хранится; выпускается ассетом GitHub Release ([release/README.ru.md](../release/README.ru.md)), собирается сборщиком из точного WO |
-| `wo-a1/stand.log` | журнал стенда 9/9 |
+| [`wo-a1/stand.log`](../wo-a1/stand.log) | журнал стенда 9/9 |
 | `wo-a1/ram-probe.json/.log` | чтение ОЗУ WO (контроль) |
 | `wo-a1/ram-probe-a1.json/.log` | чтение ОЗУ WO-A1 (слот `0x3f` заполнен) |
-| `tools/page.py`, `tools/roots.py`, `tools/ram_probe.py`, `tools/openers.py` | инструменты серии исследований (те же копии, что в w1) |
+| [`tools/page.py`](../tools/page.py), [`tools/roots.py`](../tools/roots.py), [`tools/ram_probe.py`](../tools/ram_probe.py), [`tools/openers.py`](../tools/openers.py) | инструменты серии исследований (те же копии, что в w1) |
 
 ## Первоисточники
 
 - workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\` — все файлы,
   включая собранный образ.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md)
   — сводные заметки проверки.

@@ -4,7 +4,7 @@
 
 There are no firmware images in the git tree — and there will not be. The single large
 deliverable of this repository, the **WO-A1** image (`EG1630WO-A1.BIN`), ships as a GitHub
-Release asset. It is built by `wo-a1/build_apps_early_label.py` from an exact `EG1630WO.BIN`
+Release asset. It is built by [`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) from an exact `EG1630WO.BIN`
 base; the tree keeps the builder, the stand, the metadata and the logs, but not the image
 itself.
 
@@ -20,9 +20,9 @@ Nothing else (the file is +144 B longer).
 
 ## What is proven and what is not
 
-- Unicorn stand: **9 of 9** (`wo-a1/test_apps_early_label.py`, log `wo-a1/stand.log`) [UNI].
+- Unicorn stand: **9 of 9** ([`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py), log [`wo-a1/stand.log`](../wo-a1/stand.log)) [UNI].
 - QEMU: clean boot; slot `0x3f` = "Apps: SNAKE.NKA" filled before the page opens
-  (`wo-a1/ram-probe-a1.json`) [QEMU].
+  ([`wo-a1/ram-probe-a1.json`](../wo-a1/ram-probe-a1.json)) [QEMU].
 - **Not camera-verified: nothing.** The image was NEVER flashed to a camera; the decision on
   flashing is still open. The post-flash verification is described in
   [docs/wo-a1-early-label.md](../docs/wo-a1-early-label.md), § 6.
@@ -35,7 +35,7 @@ Nothing else (the file is +144 B longer).
 2. `python -I -B -X utf8 wo-a1/build_apps_early_label.py <EG1630WO.BIN> <out-dir>` — the
    builder verifies the expected bytes, recomputes the CRC-16 and refuses to overwrite.
    A workspace-only dependency (not included): the `video_profiles_lab` and
-   `z30_extensions.patch` modules (see `wo-a1/README.md`).
+   `z30_extensions.patch` modules (see [`wo-a1/README.md`](../wo-a1/README.md)).
 3. Run the stand: `python -I -B wo-a1/test_apps_early_label.py` (needs `unicorn`,
    `capstone`).
 4. Assemble the asset folder: `python -I -B release/make_release.py --asset <EG1630WO-A1.BIN>`
@@ -47,7 +47,7 @@ Nothing else (the file is +144 B longer).
 - This is a research image produced by editing the stock Nikon Z50 firmware (C 2.60). It was
   **never flashed** and has not been verified on a camera.
 - Flashing a camera with a wrong or damaged image can brick it. Verify the SHA-256 before any
-  use (`sha256sum` or `release/make_release.py`).
+  use (`sha256sum` or [`release/make_release.py`](make_release.py)).
 - Rollback: flash the previous build (WO). Powering the camera off clears everything living
   in RAM.
 - The "white field" diagnosis without flashing (USB reads only) —

@@ -12,12 +12,12 @@ WO-A1 — минимальный кандидат исправления «бе�
 
 | Файл | Что |
 |---|---|
-| `build_apps_early_label.py` | сборщик: проверяет ожидаемые байты, дописывает `labels3`, пересчитывает CRC-16, запрещает перезапись |
-| `test_apps_early_label.py` | стенд Unicorn: 9 проверок исполняемого хука образа |
-| `EG1630WO-A1.json` | метаданные сборки: sha256, правки, прогон QEMU |
-| `stand.log` | журнал стенда 9/9 |
-| `ram-probe.json` / `ram-probe.log` | чтение ОЗУ WO (контроль) |
-| `ram-probe-a1.json` / `ram-probe-a1.log` | чтение ОЗУ WO-A1 (слот `0x3f` = «Apps: SNAKE.NKA») |
+| [`build_apps_early_label.py`](build_apps_early_label.py) | сборщик: проверяет ожидаемые байты, дописывает `labels3`, пересчитывает CRC-16, запрещает перезапись |
+| [`test_apps_early_label.py`](test_apps_early_label.py) | стенд Unicorn: 9 проверок исполняемого хука образа |
+| [`EG1630WO-A1.json`](EG1630WO-A1.json) | метаданные сборки: sha256, правки, прогон QEMU |
+| [`stand.log`](stand.log) | журнал стенда 9/9 |
+| [`ram-probe.json`](ram-probe.json) / [`ram-probe.log`](ram-probe.log) | чтение ОЗУ WO (контроль) |
+| [`ram-probe-a1.json`](ram-probe-a1.json) / [`ram-probe-a1.log`](ram-probe-a1.log) | чтение ОЗУ WO-A1 (слот `0x3f` = «Apps: SNAKE.NKA») |
 
 ## Использование
 
@@ -38,7 +38,7 @@ python -I -B ../release/make_release.py --asset <выходная папка>/EG
   `z30_extensions.patch`; папки задаются переменными окружения `Z50_WORKSPACE_TOOLS` и
   `Z50_WORKSPACE_UPSTREAM`.
 - Стенд — `unicorn`, `capstone`.
-- QEMU-проба — инструменты `tools/ram_probe.py` и репозиторий **z50-qemu-emulator**.
+- QEMU-проба — инструменты [`tools/ram_probe.py`](../tools/ram_probe.py) и репозиторий **z50-qemu-emulator**.
 
 ## Статус
 

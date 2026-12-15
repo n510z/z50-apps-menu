@@ -81,7 +81,7 @@ QEMU (`photo_safety_probe`); и только потом камера. Откат
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md` — сводный документ
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) — сводный документ
   серии (его §8–9 легли в основу этого документа).
 - workspace: `Z:\proshivka\emulator\emulator\qemu\` — исходники эмулятора, о правках которых
   идёт речь в § 5 п. 2.

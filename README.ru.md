@@ -44,19 +44,19 @@
 | [docs/apps-platform.ru.md](docs/apps-platform.ru.md) | Платформа приложений: формат NKA1 (52 Б), `app_api_t`, загрузчик `A:\SNAKE.NKA` (S138), правила для приложений |
 | [docs/running-apps.ru.md](docs/running-apps.ru.md) | Галерея запускаемых приложений: SNAKE, VDLAB, NES, BTSCAN, HWPROBE, card-диагностика; LUTLAB/live — см. z50-open-gate |
 | [docs/qemu-menus.ru.md](docs/qemu-menus.ru.md) | Почему меню не открываются в QEMU (состояние ошибки «Err»); путь клавиши MENU до последнего звена |
-| [docs/tools.ru.md](docs/tools.ru.md) | Инструменты: `page.py`, `roots.py`, `ram_probe.py`, `menu_pages.py`, USB-чтение ОЗУ `z50_console.py words C187BD58 6`, стенды Unicorn |
+| [docs/tools.ru.md](docs/tools.ru.md) | Инструменты: [`page.py`](tools/page.py), [`roots.py`](tools/roots.py), [`ram_probe.py`](tools/ram_probe.py), [`menu_pages.py`](tools/menu_pages.py), USB-чтение ОЗУ `z50_console.py words C187BD58 6`, стенды Unicorn |
 | [docs/roadmap.ru.md](docs/roadmap.ru.md) | Порядок проверки на камере, открытые вопросы, ещё не принятые решения |
 | [docs/gallery.ru.md](docs/gallery.ru.md) | **Галерея кадров**: все изображения репозитория с подписями (камера 2026-11-16, QEMU 2026-12-04) |
 | [docs/archive/](docs/archive/README.ru.md) | архив исходных отчётов исследований: дословные русские оригиналы и полные английские переводы (адреса, журналы экспериментов, пробы) |
 | [wo-a1/](wo-a1/README.ru.md) | Сборщик + стенд Unicorn + JSON + журналы прогона WO-A1; сам образ — ассет GitHub Release ([release/](release/README.ru.md)) |
-| [ext-loader/](ext-loader/README.ru.md) | Исходники прототипа `ext_loader.c`, `ext_manifest.c`, `ext_mail.h`, тесты (20/20), примеры `.NKA` |
-| [apps/](apps/README.ru.md) | Малые исходники приложений и загрузчика: `loader.c`, `snake_main.c`, `hello.c`, `vdlab.c`, заголовки |
+| [ext-loader/](ext-loader/README.ru.md) | Исходники прототипа [`ext_loader.c`](ext-loader/ext_loader.c), [`ext_manifest.c`](ext-loader/ext_manifest.c), [`ext_mail.h`](ext-loader/ext_mail.h), тесты (20/20), примеры `.NKA` |
+| [apps/](apps/README.ru.md) | Малые исходники приложений и загрузчика: [`loader.c`](apps/loader.c), [`snake_main.c`](apps/snake_main.c), [`hello.c`](apps/hello.c), [`vdlab.c`](apps/vdlab.c), заголовки |
 | [tools/](tools/README.ru.md) | Инструменты разбора меню (клоны инструментов исследовательской серии, 2026-12-04) |
 | [tools/apps/](tools/apps/README.ru.md) | Сборщики и Unicorn-стенды NKA-приложений серии 2026-11 (S140–S156) и исходники приложений: BTSCAN, ENCTEST, LINUXAPP, PANELTEST, REGSNAP, USB-консоль, VTEST (62 файла) |
-| [tools/nka/](tools/nka/README.ru.md) | Исходники компонентов NKA: звук `z50_audio.h`, Bluetooth HID-хост ARM926 (`bt/`), ядро NES с host-тестами (`nes/`), комплект S146 (`nes146/nes/`) |
-| [tools/research/](tools/research/README.ru.md) | Стенды под-исследований M4 и W1 серии 2026-12-04 (`m4-ext-loader/`, `w1-apps-early-label/`) |
-| [images/](images/README.ru.md) | Кадры настоящей камеры (`remote-camera/`, 2026-11-16), кадры QEMU (`qemu/`), касания (`apps-ui/`) — иллюстрированный указатель |
-| [release/](release/README.ru.md) | Правила выпуска: образ WO-A1 как ассет GitHub Release, `make_release.py` |
+| [tools/nka/](tools/nka/README.ru.md) | Исходники компонентов NKA: звук [`z50_audio.h`](tools/nka/z50_audio.h), Bluetooth HID-хост ARM926 ([`bt/`](tools/nka/bt/)), ядро NES с host-тестами ([`nes/`](tools/nka/nes/)), комплект S146 ([`nes146/nes/`](tools/nka/nes146/nes/)) |
+| [tools/research/](tools/research/README.ru.md) | Стенды под-исследований M4 и W1 серии 2026-12-04 ([`m4-ext-loader/`](tools/research/m4-ext-loader/), [`w1-apps-early-label/`](tools/research/w1-apps-early-label/)) |
+| [images/](images/README.ru.md) | Кадры настоящей камеры ([`remote-camera/`](images/remote-camera/), 2026-11-16), кадры QEMU ([`qemu/`](images/qemu/)), касания ([`apps-ui/`](images/apps-ui/)) — иллюстрированный указатель |
+| [release/](release/README.ru.md) | Правила выпуска: образ WO-A1 как ассет GitHub Release, [`make_release.py`](release/make_release.py) |
 
 ## Как это работает — в двух словах
 
@@ -95,7 +95,7 @@
 После выхода из приложения меню камеры возвращается в исходное состояние:
 ![меню камеры после выхода](images/remote-camera/n9-after-exit.png)
 
-*Меню камеры после выхода из VDLAB (кадр `n9-after-exit.png`): интерфейс вернулся в исходное
+*Меню камеры после выхода из VDLAB (кадр [`n9-after-exit.png`](images/remote-camera/n9-after-exit.png)): интерфейс вернулся в исходное
 состояние. Камера, 2026-11-16. [CAM]*
 
 Приложение BTSCAN (проба Bluetooth) в стенде Unicorn — экран приложения (сборка v7):
@@ -104,14 +104,14 @@
 
 *Bluetooth включён из приложения, поиск завершён: в списке «8BITDO PRO 2» и безымянное
 устройство (модель ARM926 стенда «находит» два устройства), внизу подсказки кнопок
-▽=SELECT OK=PAIR MENU=EXIT. Стенд `tools/apps/test_btscan.py`. [UNI]
+▽=SELECT OK=PAIR MENU=EXIT. Стенд [`tools/apps/test_btscan.py`](tools/apps/test_btscan.py). [UNI]
 На камере сборка v5 (2026-11-13) включала Bluetooth из приложения, поиск находил
 8BitDo Pro 2; сопряжение не запускалось —
 [docs/archive/apps-dev-log.ru.md](docs/archive/apps-dev-log.ru.md).*
 
-Ядро NES (Dendy) из `tools/nka/nes/` на host-стенде PC (`nes_host.c`, тест `test_nes_host.py`)
-с собственным тест-картриджем (`testrom.py`); ввод — байт пада NES, который
-`tools/nka/bt/padmap.h` собирает из отчёта Bluetooth-геймпада (привязки хранит NES.CFG).
+Ядро NES (Dendy) из [`tools/nka/nes/`](tools/nka/nes/) на host-стенде PC ([`nes_host.c`](tools/nka/nes/nes_host.c), тест [`test_nes_host.py`](tools/nka/nes/test_nes_host.py))
+с собственным тест-картриджем ([`testrom.py`](tools/nka/nes/testrom.py)); ввод — байт пада NES, который
+[`tools/nka/bt/padmap.h`](tools/nka/bt/padmap.h) собирает из отчёта Bluetooth-геймпада (привязки хранит NES.CFG).
 Игры в репозитории нет — только ядро и свой тест-картридж:
 
 | Покой, 30 кадров | «Вправо», 37 кадров | «Вправо» 200, затем «влево» 9 | Кнопка A, 5 кадров |
@@ -129,12 +129,12 @@ QEMU 2026-12-04, стенд BTSCAN и ядро NES на host-стенде 2026-1
 - **[z50-open-gate](https://github.com/n510z/z50-open-gate/blob/main/README.ru.md)** — Open Gate, LUTLAB, live-приложения;
   сборщики S135–S139;
 - **[z50-linux](https://github.com/n510z/z50-linux/blob/main/README.ru.md)** — замена ОС на Linux; меню замены ОС
-  (`menu_render_linux.go`) и NKA-приложения диагностики Linux (`линукс/nka/`;
+  (`menu_render_linux.go`) и NKA-приложения диагностики Linux ([`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka);
   `card.c` живёт там — [../z50-linux/nka/README.ru.md](https://github.com/n510z/z50-linux/blob/main/nka/README.ru.md));
 - **[z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.ru.md)** — эмулятор (QEMU), на котором
   ставились опыты [QEMU];
 - **[z50-firmware-re](https://github.com/n510z/z50-firmware-re/blob/main/README.ru.md)** — разбор прошивки и USB-инструменты
-  (`z50_console.py`, FEE0–FEE7);
+  ([`z50_console.py`](tools/apps/usb/z50_console.py), FEE0–FEE7);
 - **[z50-sapp](https://github.com/n510z/z50-sapp/blob/main/README.ru.md)** — загрузочные/диагностические модули второй части
   флеша;
 - **[z50-ghidra](https://github.com/n510z/z50-firmware-re/blob/main/z50-ghidra/README.ru.md)** — Ghidra-проекты и методика поиска;
@@ -156,12 +156,12 @@ WO-A1) — см. разделы соответствующих документ�
 Репозиторий публикуется под свободной лицензией **GNU GPL v3.0 или новее**
 (`GPL-3.0-or-later`); текст лицензии — файл [LICENSE](LICENSE) в корне репозитория.
 Лицензия покрывает собственные материалы: документацию, исходники движка меню и
-приложений (`apps/`, `ext-loader/`), собственные инструменты, стенды и данные
+приложений ([`apps/`](apps/), [`ext-loader/`](ext-loader/)), собственные инструменты, стенды и данные
 стендов. Файлы без собственного SPDX-заголовка покрыты лицензией репозитория.
 
 - Файлы с заголовком `SPDX-License-Identifier: GPL-3.0-or-later` сохраняют его (59 файлов:
-  исходники `apps/` и `ext-loader/`, папки `tools/apps/`, `tools/nka/`, `tools/research/`,
-  файл `tools/menu_pages.py`); заголовок совпадает с лицензией репозитория.
+  исходники [`apps/`](apps/) и [`ext-loader/`](ext-loader/), папки [`tools/apps/`](tools/apps/), [`tools/nka/`](tools/nka/), [`tools/research/`](tools/research/),
+  файл [`tools/menu_pages.py`](tools/menu_pages.py)); заголовок совпадает с лицензией репозитория.
 - Сторонние компоненты сохраняют свои лицензии: QEMU (GPL), Unicorn (GPLv2 / BSD-2 для
   привязок), Capstone (BSD-3) — используются при сборке и на стендах, в дерево репозитория
   не входят.
@@ -177,7 +177,7 @@ WO-A1) — см. разделы соответствующих документ�
 
 - workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — первичные отчёты серии
   (m1-menu-static, m2-apps-row-glitch, m3-qemu-menus, m4-ext-loader, w1-apps-early-label).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md` — сводный
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-MENU-IZ-KARTY-ITOGI-RU.md) — сводный
   документ серии. Этот репозиторий — вычитанная и перекомпонованная копия для GitHub.
 - workspace: `Z:\proshivka\mv10\apps\out\remote-camera\` — полная серия кадров камеры
   2026-11-16 (шесть побайтовых дублей не копировались, список —

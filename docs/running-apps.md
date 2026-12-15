@@ -12,15 +12,15 @@ duplicated, links are given instead.
 
 | App | What it does | Source | On camera |
 |---|---|---|---|
-| **SNAKE** | Snake: draws into the GUI overlay on top of the camera UI, arrows/OK/MENU; the "camera-less" mode (UI suspend) | `apps/snake_main.c` (entry), `apps/snake_x.c`; the core is host-tested separately | works (S138/S140) |
-| **hello** | Minimal app: checks the "build → loader runs it" loop | `apps/hello.c` | loop verified |
-| **VDLAB 2** | Video lab: the mode table (bitrate/GOP), LADDER, the RUN screen with its own NKA loader (runs any `.NKA` from the card), RAM peek/dump/poke, the USB bridge to a PC console | `apps/vdlab.c` (1097 lines) | works; the RUN screen on frames `n6/n7/n8` |
-| **VTEST** | Live-video bitrate/GOP tester: edits the mode table `0x106459CC` in RAM, CARD SPEED (128 MiB write), log `A:\VTEST.TXT` | `mv10/apps/vtest/vtest.c` | built, stand-tested |
-| **NES** | NES emulator (`.NES` files from the card) | `mv10/apps/nes146/nes/` (a large core — not copied) | works (S140) |
-| **BTSCAN** | Bluetooth probe: turns on classic Bluetooth with native requests, device inquiry (found an 8BitDo Pro 2), logs to the card | `git/src/apps/btscan/btscan.c` + `build_btscan.py` | v5/v6 verified 2026-11-13 |
+| **SNAKE** | Snake: draws into the GUI overlay on top of the camera UI, arrows/OK/MENU; the "camera-less" mode (UI suspend) | [`apps/snake_main.c`](../apps/snake_main.c) (entry), [`apps/snake_x.c`](../apps/snake_x.c); the core is host-tested separately | works (S138/S140) |
+| **hello** | Minimal app: checks the "build → loader runs it" loop | [`apps/hello.c`](../apps/hello.c) | loop verified |
+| **VDLAB 2** | Video lab: the mode table (bitrate/GOP), LADDER, the RUN screen with its own NKA loader (runs any `.NKA` from the card), RAM peek/dump/poke, the USB bridge to a PC console | [`apps/vdlab.c`](../apps/vdlab.c) (1097 lines) | works; the RUN screen on frames `n6/n7/n8` |
+| **VTEST** | Live-video bitrate/GOP tester: edits the mode table `0x106459CC` in RAM, CARD SPEED (128 MiB write), log `A:\VTEST.TXT` | [`mv10/apps/vtest/vtest.c`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/vtest/vtest.c) | built, stand-tested |
+| **NES** | NES emulator (`.NES` files from the card) | [`mv10/apps/nes146/nes/`](https://github.com/n510z/z50-firmware-re/tree/main/mv10-workspace/apps/nes146/nes) (a large core — not copied) | works (S140) |
+| **BTSCAN** | Bluetooth probe: turns on classic Bluetooth with native requests, device inquiry (found an 8BitDo Pro 2), logs to the card | `git/src/apps/btscan/btscan.c` + [`build_btscan.py`](../tools/apps/build_btscan.py) | v5/v6 verified 2026-11-13 |
 | **HWPROBE** | Hardware census (mode tables, registers) — "probes 2–4" of the project history | `git/src/apps/hwprobe/` | worked |
 | **ENCTEST** | Encoder probes | `git/src/apps/enctest/` | worked (see z50-h264-codec) |
-| **card** (linux) | SD-read and logging diagnostic as an NKA app: verifies the `A:\Z50LINUX\NKATEST\` file set (size+CRC32) and writes a report `A:\Z5LOG000.TXT` — "the card is readable before Linux boots" | [`линукс/nka/card.c` in z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.md) (built by `линукс/nka/build.py` via `build_nka`) | stand |
+| **card** (linux) | SD-read and logging diagnostic as an NKA app: verifies the `A:\Z50LINUX\NKATEST\` file set (size+CRC32) and writes a report `A:\Z5LOG000.TXT` — "the card is readable before Linux boots" | [`линукс/nka/card.c` in z50-linux](https://github.com/n510z/z50-linux/blob/main/nka/README.md) (built by [`линукс/nka/build.py`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/nka/build.py) via `build_nka`) | stand |
 | **SUSTEST** | The `tk_sus_tsk`/`tk_rsm_tsk` (UI suspend/resume) probe | `git/src/tools/nka/sustest.c` | worked (S139/S140) |
 
 Working frames: `n6-app.png` (VDLAB, main menu), `n7-app-down2.png` (cursor down),

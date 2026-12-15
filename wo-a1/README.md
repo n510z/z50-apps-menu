@@ -12,12 +12,12 @@ in the tree — it is built by the builder and shipped as a GitHub Release asset
 
 | File | What |
 |---|---|
-| `build_apps_early_label.py` | builder: verifies the expected bytes, appends `labels3`, recomputes the CRC-16, refuses to overwrite |
-| `test_apps_early_label.py` | Unicorn stand: 9 checks executing the real image hook |
-| `EG1630WO-A1.json` | build metadata: sha256, edits, QEMU run |
-| `stand.log` | the 9/9 stand log |
-| `ram-probe.json` / `ram-probe.log` | WO RAM reads (control) |
-| `ram-probe-a1.json` / `ram-probe-a1.log` | WO-A1 RAM reads (slot `0x3f` = "Apps: SNAKE.NKA") |
+| [`build_apps_early_label.py`](build_apps_early_label.py) | builder: verifies the expected bytes, appends `labels3`, recomputes the CRC-16, refuses to overwrite |
+| [`test_apps_early_label.py`](test_apps_early_label.py) | Unicorn stand: 9 checks executing the real image hook |
+| [`EG1630WO-A1.json`](EG1630WO-A1.json) | build metadata: sha256, edits, QEMU run |
+| [`stand.log`](stand.log) | the 9/9 stand log |
+| [`ram-probe.json`](ram-probe.json) / [`ram-probe.log`](ram-probe.log) | WO RAM reads (control) |
+| [`ram-probe-a1.json`](ram-probe-a1.json) / [`ram-probe-a1.log`](ram-probe-a1.log) | WO-A1 RAM reads (slot `0x3f` = "Apps: SNAKE.NKA") |
 
 ## Usage
 
@@ -38,7 +38,7 @@ python -I -B ../release/make_release.py --asset <out dir>/EG1630WO-A1.BIN
   `z30_extensions.patch`; their folders are given via the `Z50_WORKSPACE_TOOLS` and
   `Z50_WORKSPACE_UPSTREAM` environment variables.
 - The stand — `unicorn`, `capstone`.
-- The QEMU probe — the `tools/ram_probe.py` tools and the **z50-qemu-emulator** repository.
+- The QEMU probe — the [`tools/ram_probe.py`](../tools/ram_probe.py) tools and the **z50-qemu-emulator** repository.
 
 ## Status
 

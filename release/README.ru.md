@@ -4,7 +4,7 @@
 
 В git-дереве прошивок нет — и не будет. Единственный крупный результат этого репозитория,
 образ **WO-A1** (`EG1630WO-A1.BIN`), выкладывается ассетом GitHub Release. Его собирает
-`wo-a1/build_apps_early_label.py` из точной базы `EG1630WO.BIN`; дерево хранит сборщик,
+[`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) из точной базы `EG1630WO.BIN`; дерево хранит сборщик,
 стенд, метаданные и журналы, но не сам образ.
 
 ## Ассет
@@ -19,9 +19,9 @@
 
 ## Что доказано и что нет
 
-- Стенд Unicorn: **9 из 9** (`wo-a1/test_apps_early_label.py`, журнал `wo-a1/stand.log`) [UNI].
+- Стенд Unicorn: **9 из 9** ([`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py), журнал [`wo-a1/stand.log`](../wo-a1/stand.log)) [UNI].
 - QEMU: чистая загрузка; слот `0x3f` = «Apps: SNAKE.NKA» заполнен до открытия страницы
-  (`wo-a1/ram-probe-a1.json`) [QEMU].
+  ([`wo-a1/ram-probe-a1.json`](../wo-a1/ram-probe-a1.json)) [QEMU].
 - **На камере не проверено: ничего.** Образ никогда не прошивался на камеру; решение о
   прошивке ещё не принято. Проверка после прошивки описана в
   [docs/wo-a1-early-label.ru.md](../docs/wo-a1-early-label.ru.md), § 6.
@@ -34,7 +34,7 @@
 2. `python -I -B -X utf8 wo-a1/build_apps_early_label.py <EG1630WO.BIN> <выходная папка>`
    — сборщик проверяет ожидаемые байты, пересчитывает CRC-16 и запрещает перезапись.
    Зависимость только из рабочей папки (в репозиторий не включена): модули
-   `video_profiles_lab` и `z30_extensions.patch` (см. `wo-a1/README.md`).
+   `video_profiles_lab` и `z30_extensions.patch` (см. [`wo-a1/README.md`](../wo-a1/README.md)).
 3. Прогнать стенд: `python -I -B wo-a1/test_apps_early_label.py` (нужны `unicorn`,
    `capstone`).
 4. Собрать папку ассетов: `python -I -B release/make_release.py --asset <EG1630WO-A1.BIN>`
@@ -46,7 +46,7 @@
 - Это исследовательский образ, полученный правкой стоковой прошивки Nikon Z50 (C 2.60).
   Он **никогда не прошивался** и на камере не проверялся.
 - Прошивка камеры неподходящим или повреждённым образом может её окирпичить. Перед любым
-  использованием сверьте SHA-256 (`sha256sum` или `release/make_release.py`).
+  использованием сверьте SHA-256 (`sha256sum` или [`release/make_release.py`](make_release.py)).
 - Откат: прошить предыдущую сборку (WO). Выключение камеры снимает всё, что живёт в ОЗУ.
 - Диагностика «белого поля» без прошивания (только чтение по USB) —
   [docs/apps-row-white-field.ru.md](../docs/apps-row-white-field.ru.md), § 5.

@@ -238,7 +238,7 @@ param `0xd6` → размер кадра). Корни меню ищутся им
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md`
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\m1-menu-static\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/m1-menu-static/REPORT-RU.md)
   (+ `pages.json`, `init_table.json`, `decomp\` — декомпиляция 11 функций).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md)
   — сводные заметки проверки.

@@ -12,8 +12,8 @@ Sub-investigation W1, research series of 2026-12-04.
 | Result | `EG1630WO-A1.BIN`, 31,429,822 B; shipped as a GitHub Release asset ([release/README.md](../release/README.md)) |
 | sha256 | `aed06ed4dcc32881b6512f4e25bc991e88dc9e57aae994d5984cac0688849cc7` |
 | Module CRC | recomputed, residue 0 |
-| Unicorn stand | **9 of 9** (`test_apps_early_label.py`, log `stand.log`) |
-| QEMU | clean boot, slot `0x3f` = "Apps: SNAKE.NKA" before the page opens (`ram-probe-a1.json`) |
+| Unicorn stand | **9 of 9** ([`test_apps_early_label.py`](../wo-a1/test_apps_early_label.py), log [`stand.log`](../wo-a1/stand.log)) |
+| QEMU | clean boot, slot `0x3f` = "Apps: SNAKE.NKA" before the page opens ([`ram-probe-a1.json`](../wo-a1/ram-probe-a1.json)) |
 | **Camera** | **NOT verified. The image was never flashed; the decision on flashing is still open.** |
 
 ## 1. The idea
@@ -78,18 +78,18 @@ no flashing at all — [apps-row-white-field.md](apps-row-white-field.md), § 5.
 
 | File | What |
 |---|---|
-| `wo-a1/build_apps_early_label.py` | builder (requires the exact WO; verifies expected bytes before each edit; refuses to overwrite the result) |
-| `wo-a1/test_apps_early_label.py` | Unicorn stand, 9 checks |
-| `wo-a1/EG1630WO-A1.json` | build metadata: sha256, edits, QEMU run |
+| [`wo-a1/build_apps_early_label.py`](../wo-a1/build_apps_early_label.py) | builder (requires the exact WO; verifies expected bytes before each edit; refuses to overwrite the result) |
+| [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | Unicorn stand, 9 checks |
+| [`wo-a1/EG1630WO-A1.json`](../wo-a1/EG1630WO-A1.json) | build metadata: sha256, edits, QEMU run |
 | `wo-a1/EG1630WO-A1.BIN` | the image itself (31,429,822 B) — not stored in the tree; shipped as a GitHub Release asset ([release/README.md](../release/README.md)), rebuilt by the builder from the exact WO |
-| `wo-a1/stand.log` | 9/9 stand log |
+| [`wo-a1/stand.log`](../wo-a1/stand.log) | 9/9 stand log |
 | `wo-a1/ram-probe.json/.log` | WO RAM reads (control) |
 | `wo-a1/ram-probe-a1.json/.log` | WO-A1 RAM reads (slot `0x3f` filled) |
-| `tools/page.py`, `tools/roots.py`, `tools/ram_probe.py`, `tools/openers.py` | research-series tools (same copies as in w1) |
+| [`tools/page.py`](../tools/page.py), [`tools/roots.py`](../tools/roots.py), [`tools/ram_probe.py`](../tools/ram_probe.py), [`tools/openers.py`](../tools/openers.py) | research-series tools (same copies as in w1) |
 
 ## Provenance
 
 - workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\` — all files,
   including the built image.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-menu-ext\w1-apps-early-label\COORD-NOTES-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/w1-apps-early-label/COORD-NOTES-RU.md)
   — the consolidated check notes.

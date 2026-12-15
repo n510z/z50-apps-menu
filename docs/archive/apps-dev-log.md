@@ -9,15 +9,15 @@ Tags (the tags of the original are given in Latin form): [U] / [execution in Uni
 Date: 2026-11-13. Status: **v5 on the camera 2026-11-13: Bluetooth is enabled from the application, the search finds the 8BitDo Pro 2. v6 on the camera: pairing did not start (the ▶ press never reached the trial). v7 — pairing by itself and via OK — built and checked on the test stand, not run on the camera.** Buttons — not done.
 
 The NKA application calls stock firmware functions that the camera itself does not use
-(analysis — `../ARM926-BT-LAB-RU.md`, sections 6–7): device search, event reception, name request.
+(analysis — [`../ARM926-BT-LAB-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/ARM926-BT-LAB-RU.md), sections 6–7): device search, event reception, name request.
 The goal of the trial is to find out whether the search works on a real camera and whether it sees the 8BitDo Pro 2 gamepad.
 
 ## Files
 | File | What it is |
 |---|---|
-| `btscan/btscan.c` | source |
-| `build_btscan.py` | build (uses `emulator/tools/build_nka.py` read-only) |
-| `test_btscan.py` | Unicorn test stand |
+| [`btscan/btscan.c`](../../tools/apps/btscan/btscan.c) | source |
+| [`build_btscan.py`](../../tools/apps/build_btscan.py) | build (uses [`emulator/tools/build_nka.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_nka.py) read-only) |
+| [`test_btscan.py`](../../tools/apps/test_btscan.py) | Unicorn test stand |
 | `out/BTSCAN.NKA` | application v7, 8328 bytes, sha256 `164a6eeb…ac51fcbf` |
 | `out/card/SNAKE.NKA` | the same file under the name the camera loader expects |
 | `out/btscan-screen.png`, `out/btscan-test.json` | screen capture and stand report |
@@ -287,7 +287,7 @@ Conclusions:
 
 ## A finished NES emulator with a gamepad — build S145
 In `emulator` an NES with gamepad reception is already built: an HID host is appended into the ARM926 memory (`tools/nka/bt/hidh926.c`,
-`btpad.h`, `padmap.h`; analysis in `emulator/docs/research/BT-GAMEPAD-RU.md`). It uses what was found here (the mode 0 preparation,
+`btpad.h`, `padmap.h`; analysis in [`emulator/docs/research/BT-GAMEPAD-RU.md`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/docs/research/BT-GAMEPAD-RU.md)). It uses what was found here (the mode 0 preparation,
 the classic start, the search) and opens the HID channels 0x11/0x13 itself. Not checked on the camera.
 Card copy: `out/nes-s145/SNAKE.NKA` (SHA-256 `d4018d39…6e27e50e5`), instructions in `out/nes-s145/README-RU.txt`.
 From the v7 experiment for it: connect while the gamepad is in pairing mode; after a failure — Pair on the gamepad again.
@@ -384,40 +384,40 @@ Stand `python -B test_nes151.py`. File `out/nes151/SNAKE.NKA`. Not checked on th
 ## HWPROBE 1 (2026-11-14) — hardware probe
 
 A read-only application: the processor registers, the GIC, the page table, the core frequency, the memory speed, the RAM size,
-the `malloc` pools. The report — `A:\HWPROBE.TXT`. Description, launch procedure and risks — `../docs/08-HWPROBE-AND-LINUX-RU.md`.
+the `malloc` pools. The report — `A:\HWPROBE.TXT`. Description, launch procedure and risks — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md).
 
 - Source `hwprobe/hwprobe.c`, build `python -B build_hwprobe.py` → `out/hwprobe/SNAKE.NKA`.
 - Stand `test_hwprobe.py`: 12 checks, RAM models 512 / 1024 / 2048 MB [UNI]. The stand report — `out/hwprobe/bench-1024.txt`.
-- On the camera HWPROBE 1/2 work (2026-11-14), see ../docs/08-HWPROBE-AND-LINUX-RU.md §7–8.
+- On the camera HWPROBE 1/2 work (2026-11-14), see [../docs/08-HWPROBE-AND-LINUX-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) §7–8.
 
 ## HWPROBE 3 (2026-11-14) — hardware probe, third version
 
 Added to HWPROBE 2: stage 14 works (the vector table is copied into an aligned buffer), stage 15 — a dump of
 `0x10000000–0x1003FFFF` into `A:\HWBOOT.BIN` (the first 128 KB are absent from the update file), stage 16 — 8 frequency measurements,
 stage 17 — read-only reading of the registers of the `0x2002xxxx`/`0x2004xxxx` blocks that the firmware core programs.
-Details and the HWPROBE 2 results — `../docs/08-HWPROBE-AND-LINUX-RU.md` §8.
+Details and the HWPROBE 2 results — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) §8.
 
 - Source `hwprobe/hwprobe.c` (HWPROBE 2 — `hwprobe/hwprobe2.c.bak`), build `python -B build_hwprobe.py` →
   `out/hwprobe/SNAKE.NKA` (HWPROBE 2 — `out/hwprobe2/SNAKE.NKA`).
 - Stand `test_hwprobe.py`: 26 checks, RAM models 512 / 1024 / 2048 MB, all pass [UNI]. Needs unicorn on the `PYTHONPATH`.
 - Cross-check of the dump on a PC: `python -I -B check_hwboot.py HWBOOT.BIN <z50-eg-stock.bin> HWPROBE.TXT`.
-- Works on the camera (2026-11-14): Secure proven, 400 MHz constant, the first 128 KB = the "DSC BootLoader" loader; results — ../docs/08-HWPROBE-AND-LINUX-RU.md §8.4.
+- Works on the camera (2026-11-14): Secure proven, 400 MHz constant, the first 128 KB = the "DSC BootLoader" loader; results — [../docs/08-HWPROBE-AND-LINUX-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) §8.4.
 
 ## HWPROBE 4 (2026-11-14) — reading the TOP block and a prefetch test
 
 Added to HWPROBE 3: stage 18 (read-only reading of 80 words of the TOP `0x2B200000`, the reset block `0x2B000000`, `0x28000000`) and stage 19
 (the memory speed with the factory `ACTLR`, with the L1 data prefetch enabled and after restoring the factory value).
-Details — `../docs/08-HWPROBE-AND-LINUX-RU.md` §8.5.
+Details — [`../docs/08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) §8.5.
 
 - Source `hwprobe/hwprobe.c` (HWPROBE 3 — `hwprobe/hwprobe3.c.bak`), build `python -B build_hwprobe.py` →
   `out/hwprobe/SNAKE.NKA` (HWPROBE 3 — `out/hwprobe3/SNAKE.NKA`).
 - Stand `test_hwprobe.py`: 29 checks, all pass [UNI]; the prefetch effect is not visible in Unicorn.
-- Works on the camera (2026-11-14): the L1 prefetch speeds up copying 139 → 398 MB/s, reading 169 → 562 MB/s; no PLL found in TOP (../docs/08-HWPROBE-AND-LINUX-RU.md §8.6).
+- Works on the camera (2026-11-14): the L1 prefetch speeds up copying 139 → 398 MB/s, reading 169 → 562 MB/s; no PLL found in TOP ([../docs/08-HWPROBE-AND-LINUX-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) §8.6).
 
 ## VTEST (2026-11-14) — bitrate, GOP and card speed on the fly
 
 Changes the bitrate and GOP in the RAM copy of the video mode table (until the camera is switched off, does not touch the flash) and measures the card
-write speed. Details — `../docs/09-ENCODER-RU.md` §5.
+write speed. Details — [`../docs/09-ENCODER-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/09-ENCODER-RU.md) §5.
 
 - Source `vtest/vtest.c`, build `python -B build_vtest.py` → `out/vtest/SNAKE.NKA`.
 - Stand `test_vtest.py` (`--boot-table` — a read-only table scenario), all checks pass [UNI].
@@ -432,7 +432,7 @@ Details and the camera procedure — ../docs/09-ENCODER-RU.md §6. Before ordina
 ## VDLAB 2 (2026-11-15) — laboratory + USB BRIDGE: controlling the camera from a PC
 
 Combines VTEST + ENCTEST + its own NKA loader + RAM tools + a mail bridge for the
-PC console; the full description, the V1 defects and the risks — `../docs/10-VDLAB-RU.md`.
+PC console; the full description, the V1 defects and the risks — [`../docs/10-VDLAB-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/10-VDLAB-RU.md).
 
 - Source `vdlab/vdlab.c`, build `python -B build_vdlab.py` → `out/vdlab/SNAKE.NKA`
   (15 976 bytes, sha `809985fb…`).
@@ -456,7 +456,7 @@ unknown one → the transaction breaks off (WPD 0x802A0006) before the +0x14 slo
 a +0xC dispatcher "FEE3 → accepted (1)"; the copy is done by +0x14 (GET_RXBUF → ARM-memcpy 0x1017306C — the
 same one the stock F02E has → dsb+cache_clean → the answer). The behavioral stand `test_usbwrite.py` [UNI]
 **17/17**. On the camera the FEE3 write and the bridge commands await checking; the experiment procedure —
-../docs/10-VDLAB-RU.md §6.
+[../docs/10-VDLAB-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/10-VDLAB-RU.md) §6.
 
 ## PC console usb/z50_console.py (2026-11-15)
 
@@ -488,12 +488,12 @@ passed): `FEE9` — touch from the PC via the publisher and the sensor service l
 in its place (the layer position register `LCD +0x0600`).
 PC: color live view in its place, `swipe`, `pinch`, a long touch, `shell` (one connection).
 The PC program `usb/z50_remote.py`: `info`, `screenshot`, `watch` (a window: the keyboard + a mouse click =
-a touch), `key`, `dial`, `raw`, `tap`, `touches`, `plane`. Details — `../docs/04-USB-RU.md` §8.8.
+a touch), `key`, `dial`, `raw`, `tap`, `touches`, `plane`. Details — [`../docs/04-USB-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/04-USB-RU.md) §8.8.
 
 **S155-LOG** (`fwpatch/build_log155.py` + `log155.c` → `out/usbw/EG1630WN.BIN`, on top of WM): a log of the camera power-on
 in RAM `0xd0388000` — 18 intercepts (APPCTL, the power machine, the MCU answers, the display service, the interface).
 Reading over USB: `usb/z50_bootlog.py`. Stand `test_log155.py` [UNI] 43/43, the QEMU boot and `photo_safe` passed,
-the log in QEMU — `emulator/bootlog_qemu.py`. Not yet installed on the camera. Details — `docs/15-EMULATOR-RU.md` §7.9.
+the log in QEMU — `emulator/bootlog_qemu.py`. Not yet installed on the camera. Details — [`docs/15-EMULATOR-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/15-EMULATOR-RU.md) §7.9.
 
 ## Provenance
 

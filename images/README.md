@@ -138,8 +138,8 @@ Picture Control"); `flick-pinch.png` — a pair of "flick and pinch" frames: the
 *`t2-tap.png` — the first page of the movie shooting menu in the tap series (the yellow
 cursor is not visible); `t3-exit.png` — the shooting screen after leaving the menu;
 `tap-sheet.png` — a contact sheet of taps (a different variant of the
-`apps-ui/tap-sheet.png` sheet); `t4-tap-play.png` — the playback menu (a different variant
-of the `apps-ui/t4-tap-play.png` frame).*
+[`apps-ui/tap-sheet.png`](apps-ui/tap-sheet.png) sheet); `t4-tap-play.png` — the playback menu (a different variant
+of the [`apps-ui/t4-tap-play.png`](apps-ui/t4-tap-play.png) frame).*
 
 ### Summary sheets
 
@@ -191,15 +191,15 @@ Details: [docs/qemu-menus.md](../docs/qemu-menus.md).
 Unicorn stand: Bluetooth was switched on from the application, the inquiry finished; the
 list shows «8BITDO PRO 2» and a nameless device — the stand's ARM926 model "finds" two
 devices; the button hints at the bottom read ▽=SELECT OK=PAIR MENU=EXIT. The
-`tools/apps/test_btscan.py` stand. [UNI] On the camera, build v5 (2026-11-13) switched
+[`tools/apps/test_btscan.py`](../tools/apps/test_btscan.py) stand. [UNI] On the camera, build v5 (2026-11-13) switched
 Bluetooth on from the application and the search found the 8BitDo Pro 2; pairing was not
 run — [docs/archive/apps-dev-log.md](../docs/archive/apps-dev-log.md).*
 
 ## nes/ — the NES core on a PC host stand
 
-Frames of the host stand of the `tools/nka/nes/nes_core.c` core (the render is
+Frames of the host stand of the [`tools/nka/nes/nes_core.c`](../tools/nka/nes/nes_core.c) core (the render is
 `nes_host.c`, the `test_nes_host.py` test), the cartridge is our own `testrom.py`; the
-input is the NES pad byte from `tools/nka/bt/padmap.h` (the Bluetooth gamepad report, the
+input is the NES pad byte from [`tools/nka/bt/padmap.h`](../tools/nka/bt/padmap.h) (the Bluetooth gamepad report, the
 bindings stored in NES.CFG).
 
 | Idle, 30 frames | "Right", 37 frames | "Right" 200, then "Left" 9 | Button A, 5 frames |

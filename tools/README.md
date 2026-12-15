@@ -11,18 +11,18 @@ A detailed description with examples — [docs/tools.md](../docs/tools.md).
 | Folder | What |
 |---|---|
 | [apps/](apps/README.md) | builders and Unicorn stands of the NKA applications of the 2026-11 series (S140–S156) and the application sources: BTSCAN, ENCTEST, LINUXAPP, PANELTEST, REGSNAP, the USB console, VTEST |
-| [nka/](nka/README.md) | NKA component sources: the `z50_audio.h` sound, the ARM926 Bluetooth HID host (`bt/`), the NES core with host tests (`nes/`), the S146 kit (`nes146/nes/`) |
-| [research/](research/README.md) | stands of the sub-investigations M4 and W1 of the 2026-12-04 series (`m4-ext-loader/`, `w1-apps-early-label/`) |
+| [nka/](nka/README.md) | NKA component sources: the [`z50_audio.h`](nka/z50_audio.h) sound, the ARM926 Bluetooth HID host ([`bt/`](nka/bt/)), the NES core with host tests ([`nes/`](nka/nes/)), the S146 kit ([`nes146/nes/`](nka/nes146/nes/)) |
+| [research/](research/README.md) | stands of the sub-investigations M4 and W1 of the 2026-12-04 series ([`m4-ext-loader/`](research/m4-ext-loader/), [`w1-apps-early-label/`](research/w1-apps-early-label/)) |
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `page.py` | dumps a menu page by id from an image: descriptor `0x11d87f74 + id*24`, rows, OK/◀ records |
-| `roots.py` | menu roots: pages opening ≥6 subpages via the generic `0x1041ce21` handler |
-| `openers.py` | who opens a given page, with which handler |
-| `menu_pages.py` | full image scan: 405 descriptors, 930 registry nodes, histograms (`pages.json`) |
-| `ram_probe.py` | reads the menu RAM in QEMU (WO/WO-A1): descriptors, slots, objects, tables → JSON |
+| [`page.py`](page.py) | dumps a menu page by id from an image: descriptor `0x11d87f74 + id*24`, rows, OK/◀ records |
+| [`roots.py`](roots.py) | menu roots: pages opening ≥6 subpages via the generic `0x1041ce21` handler |
+| [`openers.py`](openers.py) | who opens a given page, with which handler |
+| [`menu_pages.py`](menu_pages.py) | full image scan: 405 descriptors, 930 registry nodes, histograms (`pages.json`) |
+| [`ram_probe.py`](ram_probe.py) | reads the menu RAM in QEMU (WO/WO-A1): descriptors, slots, objects, tables → JSON |
 
 ## Usage
 

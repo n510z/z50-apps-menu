@@ -6,7 +6,7 @@
 
 Date: 2026-11-15 (V2; V1 of 2026-11-14 was closed after an external check; the camera session of 2026-11-15
 tested S146 and found its last defect → S147-USBW). Evidence classes — as in
-`DEV-GUIDE-RU.md`: [UNI] Unicorn test stand, [EMU] PC mock transport, [CAM] camera.
+[`DEV-GUIDE-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md): [UNI] Unicorn test stand, [EMU] PC mock transport, [CAM] camera.
 
 Components: the application **VDLAB 2** (video modes, an auto-ladder for the encoder maximum, launching an NKA from the card,
 RAM tools, the **USB BRIDGE screen** — controlling the camera from a PC without manual figures), the firmware patch
@@ -53,7 +53,7 @@ Unicorn (test_usbwrite.py) instead of only comparing bytes.
 |---|---|---|
 | VDLAB 2 | `apps/vdlab/vdlab.c` → `apps/out/vdlab/SNAKE.NKA` (15 976 bytes, sha `809985fb…`) | test_vdlab.py **10/10 [UNI]** |
 | S147-USBW | `apps/fwpatch/build_usbwrite.py` → `apps/out/usbw/EG1630WH.BIN` (31 426 234 bytes, sha `2ffd2155…`, CRC remainder 0, exactly 4 words changed) | test_usbwrite.py **17/17 [UNI]**; the FEE7/FEE4 channel and the reads — [CAM] on S146 |
-| PC console | `apps/usb/z50_console.py` | test_usb_console.py **15/15 [EMU]** (a mock camera) |
+| PC console | [`apps/usb/z50_console.py`](../../tools/apps/usb/z50_console.py) | test_usb_console.py **15/15 [EMU]** (a mock camera) |
 
 Camera: the log `E:\VDLAB.TXT` (2026-11-15) confirmed on S144 the launch of V1, the table search
 (`TABLE VIEW CCA459CC` — the PA of this camera is 0xCCA00000), a clean exit; `PTR=0` at idle formed the basis

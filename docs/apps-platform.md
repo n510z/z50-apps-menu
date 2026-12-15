@@ -86,7 +86,7 @@ while the app runs sets `STATE[1] = 1` and returns 1.
 |---:|---|---|---|
 | 0x00/0x04 | `version`/`size` | 1 / 0x6c | |
 | 0x08/0x0c | `malloc`/`free` | `0x10172349`/`0x1017235b` | [CAM] |
-| 0x10/0x14 | `memcpy`/`bzero` | `0x10172fb5`… see `loader.c` | [CAM] |
+| 0x10/0x14 | `memcpy`/`bzero` | `0x10172fb5`… see [`loader.c`](../apps/loader.c) | [CAM] |
 | 0x18–0x20 | `cache_clean_inval`/`cache_clean`/`cache_inval` | `0x101db081/…011/…04d` | [CAM] |
 | 0x24–0x34 | `tk_cre_tsk`/`tk_sta_tsk`/`tk_dly_tsk`/`tk_ext_tsk`/`tk_exd_tsk` | `0x10035fdc`/`0x10036444`/`0x10036094`/`0x100360e4`/`0x1005223c` | [CAM] |
 | 0x38–0x48 | `file_path`/`file_open`/`file_read`/`file_write`/`file_close` | `0x102e3643`/`0x102e3647`/`0x102924cb`/`0x102924fb`/`0x102e36d3` | [CAM] |

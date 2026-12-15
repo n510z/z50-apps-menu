@@ -11,10 +11,10 @@
 
 | Инструмент | Запуск | Что делает |
 |---|---|---|
-| `tools/page.py` | `python -I -B page.py <образ> 0xd5 0xd6 [--brief]` | дамп страницы по id: дескриптор `0x11d87f74 + id*24`, строки (слот/флаги/значок/id), записи OK/◀ из таблиц событий |
-| `tools/roots.py` | `python -I -B roots.py <образ>` | корни меню: страницы, открывающие ≥6 подстраниц общим обработчиком `0x1041ce21` (id в параметре события) |
-| `tools/openers.py` | `python -I -B openers.py <образ> [id...]` | кто и каким обработчиком открывает страницу X |
-| `tools/menu_pages.py` | `python -I -B -X utf8 menu_pages.py <образ>` | полный скан: 405 дескрипторов, 930 узлов реестра, гистограммы типов/флагов (результат серии — `pages.json`) |
+| [`tools/page.py`](../tools/page.py) | `python -I -B page.py <образ> 0xd5 0xd6 [--brief]` | дамп страницы по id: дескриптор `0x11d87f74 + id*24`, строки (слот/флаги/значок/id), записи OK/◀ из таблиц событий |
+| [`tools/roots.py`](../tools/roots.py) | `python -I -B roots.py <образ>` | корни меню: страницы, открывающие ≥6 подстраниц общим обработчиком `0x1041ce21` (id в параметре события) |
+| [`tools/openers.py`](../tools/openers.py) | `python -I -B openers.py <образ> [id...]` | кто и каким обработчиком открывает страницу X |
+| [`tools/menu_pages.py`](../tools/menu_pages.py) | `python -I -B -X utf8 menu_pages.py <образ>` | полный скан: 405 дескрипторов, 930 узлов реестра, гистограммы типов/флагов (результат серии — `pages.json`) |
 
 Пример вывода `page.py` для страницы размера (сток): строки с флагами `0x1001` и значками
 `0x8xx`, у строки 4 (Разм. кадра) запись OK `0x270` с обработчиком `0x1041ce21` и параметром —
@@ -61,8 +61,8 @@ python -I -B -X utf8 ram_probe.py --settle 40 --out ram-probe.json
 
 | Стенд | Что исполняет | Результат |
 |---|---|---|
-| `wo-a1/test_apps_early_label.py` | настоящий ранний хук образа WO-A1 + родное продолжение S13; SET_TEXT — рекордер | 9/9 (`wo-a1/stand.log`) |
-| `ext-loader/test_ext_loader.py` | код `ext_loader.c` (кросс-gcc) в Unicorn Cortex-A15, все службы прошивки — подставки | 20/20, 147 проверок (`ext-loader/COORD-rerun-stand.log`) |
+| [`wo-a1/test_apps_early_label.py`](../wo-a1/test_apps_early_label.py) | настоящий ранний хук образа WO-A1 + родное продолжение S13; SET_TEXT — рекордер | 9/9 ([`wo-a1/stand.log`](../wo-a1/stand.log)) |
+| [`ext-loader/test_ext_loader.py`](../ext-loader/test_ext_loader.py) | код [`ext_loader.c`](../ext-loader/ext_loader.c) (кросс-gcc) в Unicorn Cortex-A15, все службы прошивки — подставки | 20/20, 147 проверок ([`ext-loader/COORD-rerun-stand.log`](../ext-loader/COORD-rerun-stand.log)) |
 | стенд M2 (в репозиторий не скопирован; см. «Первоисточники») | S138-обёртка инициализации страницы, случаи A–D | см. [apps-row-white-field.ru.md](apps-row-white-field.ru.md), § 3 |
 
 Паттерн стендов: код исполняется нативно, службы прошивки заменяются записывающими заглушками,
@@ -84,9 +84,9 @@ python -I -B -X utf8 ram_probe.py --settle 40 --out ram-probe.json
 
 | Репозиторий | Что там |
 |---|---|
-| **z50-firmware-re** | USB-транспорт, `z50_console.py`, `z50_remote.py`, разбор FEE0–FEE7 |
+| **z50-firmware-re** | USB-транспорт, [`z50_console.py`](../tools/apps/usb/z50_console.py), [`z50_remote.py`](../tools/apps/usb/z50_remote.py), разбор FEE0–FEE7 |
 | **z50-qemu-emulator** | сам эмулятор, `z50_input.py`, `boot_health.py`, `session_z50.py` (ими пользуется `ram_probe.py`) |
-| **z50-linux** | `menu_render_linux.go` (рендер меню замены ОС), NKA-диагностика `линукс/nka/` |
+| **z50-linux** | `menu_render_linux.go` (рендер меню замены ОС), NKA-диагностика [`линукс/nka/`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/nka) |
 | **z50-open-gate** | сборщики S135–S139, LUTLAB, live |
 | **z50-cpu-perf** | счётчики производительности (та же серия исследований) |
 

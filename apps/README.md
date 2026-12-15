@@ -11,14 +11,14 @@ Small sources of the NKA1-format applications and the loader flashed into the fi
 
 | File | What |
 |---|---|
-| `loader.c` | the `A:\SNAKE.NKA` loader (flashed into the image, S138; error codes −10…−15) |
-| `hello.c` | the minimal app: checks the "build → loader runs it" loop |
-| `snake_main.c` | Snake: entry, GUI overlay, the "camera-less" mode |
-| `snake_x.c` | Snake: game logic |
-| `vdlab.c` | VDLAB 2: the video lab (mode table, an NKA RUN loader, RAM tools) |
-| `exclusive.h` | the `ui_suspend`/`ui_resume` wrappers and other direct calls |
-| `z50.h` | C2.60 addresses: files, tasks, screen, touch |
-| `z50_text.h` | text slots and SET_TEXT/UNICODE_TEXT |
+| [`loader.c`](loader.c) | the `A:\SNAKE.NKA` loader (flashed into the image, S138; error codes −10…−15) |
+| [`hello.c`](hello.c) | the minimal app: checks the "build → loader runs it" loop |
+| [`snake_main.c`](snake_main.c) | Snake: entry, GUI overlay, the "camera-less" mode |
+| [`snake_x.c`](snake_x.c) | Snake: game logic |
+| [`vdlab.c`](vdlab.c) | VDLAB 2: the video lab (mode table, an NKA RUN loader, RAM tools) |
+| [`exclusive.h`](exclusive.h) | the `ui_suspend`/`ui_resume` wrappers and other direct calls |
+| [`z50.h`](z50.h) | C2.60 addresses: files, tasks, screen, touch |
+| [`z50_text.h`](z50_text.h) | text slots and SET_TEXT/UNICODE_TEXT |
 
 The Linux-boot diagnostic `card.c` is not part of this repository — it lives in
 **z50-linux**: [линукс/nka](https://github.com/n510z/z50-linux/blob/main/nka/README.md).

@@ -3,8 +3,8 @@
 [English version](README.md)
 
 Копии стендов двух под-исследований серии «меню из карты» от 2026-12-04: **M4**
-(загрузчик-расширение — пункты меню из файлов на карте, `m4-ext-loader/`) и **W1**
-(ранняя подпись строки «Apps: SNAKE.NKA» в WO-A1, `w1-apps-early-label/`). Результаты
+(загрузчик-расширение — пункты меню из файлов на карте, [`m4-ext-loader/`](m4-ext-loader/)) и **W1**
+(ранняя подпись строки «Apps: SNAKE.NKA» в WO-A1, [`w1-apps-early-label/`](w1-apps-early-label/)). Результаты
 описаны в [docs/ext-loader.ru.md](../../docs/ext-loader.ru.md) (стенд 20/20) и
 [docs/wo-a1-early-label.ru.md](../../docs/wo-a1-early-label.ru.md) (стенд 9/9);
 инструменты серии — [tools/README.ru.md](../README.ru.md). Полный mechanical-список —
@@ -14,13 +14,13 @@
 
 | Файл | Что делает |
 |---|---|
-| `m4-ext-loader/build_ext.py` | сборка прототипа ext-loader и NKA1-приложений с расширенными метаданными (`hdr_size` 128) |
-| `m4-ext-loader/test_ext_loader.py` | Unicorn-стенд прототипа: `ext_scan` / `ext_spawn` / `ext_send` / mailbox |
-| `w1-apps-early-label/build_apps_early_label.py` | WO-A1: точный WO + ранняя подпись строки Apps (текстовый слот `0x3f`) |
-| `w1-apps-early-label/ram_probe.py` | проба ОЗУ движка меню WO в QEMU: дескрипторы, слоты, объекты, таблицы |
+| [`m4-ext-loader/build_ext.py`](m4-ext-loader/build_ext.py) | сборка прототипа ext-loader и NKA1-приложений с расширенными метаданными (`hdr_size` 128) |
+| [`m4-ext-loader/test_ext_loader.py`](m4-ext-loader/test_ext_loader.py) | Unicorn-стенд прототипа: `ext_scan` / `ext_spawn` / `ext_send` / mailbox |
+| [`w1-apps-early-label/build_apps_early_label.py`](w1-apps-early-label/build_apps_early_label.py) | WO-A1: точный WO + ранняя подпись строки Apps (текстовый слот `0x3f`) |
+| [`w1-apps-early-label/ram_probe.py`](w1-apps-early-label/ram_probe.py) | проба ОЗУ движка меню WO в QEMU: дескрипторы, слоты, объекты, таблицы |
 
-Примечание: `w1-apps-early-label/ram_probe.py` — вариант QEMU-пробы ОЗУ; её расширенный
-клон лежит на верхнем уровне `tools/` (см. [tools/README.ru.md](../README.ru.md)).
+Примечание: [`w1-apps-early-label/ram_probe.py`](w1-apps-early-label/ram_probe.py) — вариант QEMU-пробы ОЗУ; её расширенный
+клон лежит на верхнем уровне [`tools/`](../) (см. [tools/README.ru.md](../README.ru.md)).
 
 ## Как запускать и статус
 
@@ -38,5 +38,5 @@
 ## Первоисточники
 
 - workspace: `Z:\proshivka\isledovania\2026-12-04-menu-ext\` — подпапки
-  `m4-ext-loader/`, `w1-apps-early-label/`; копии сняты 2026-12-06; даты файлов
+  [`m4-ext-loader/`](m4-ext-loader/), [`w1-apps-early-label/`](w1-apps-early-label/); копии сняты 2026-12-06; даты файлов
   2026-12-04.
