@@ -1,35 +1,44 @@
 # z50-apps-menu — menu engine and running apps from the SD card (Nikon Z50)
 
+[Русская версия](README.ru.md)
+
 <!-- quick-start -->
-## Сборка приложения · Build an app
+**RU**  Проект показывает, как Nikon Z50 читает меню с SD и запускает приложения NKA. Начните с разбора файла меню на ПК или соберите демонстрационное приложение из исходников.
+
+**EN**  Explore how the Nikon Z50 reads menus and launches NKA apps from an SD card. Test the menu parser on a PC or compile a small example.
+
+## Проверка на ПК · Check on your PC
 
 | Русский | English |
 |---|---|
-| **HELLO.NKA.** Установите Python 3.12 и Arm GNU Toolchain (`arm-none-eabi-gcc` в PATH). Рядом с этим клоном нужны [z50-firmware-reconstruction](https://github.com/n510z/z50-firmware-reconstruction) и [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator) с такими же именами папок. | **HELLO.NKA.** Install Python 3.12 and Arm GNU Toolchain (`arm-none-eabi-gcc` on PATH). Place [z50-firmware-reconstruction](https://github.com/n510z/z50-firmware-reconstruction) and [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator) beside this clone, keeping those folder names. |
-| Результат — `out/HELLO.NKA`. Повторная сборка требует нового имени. Пример для совместимого загрузчика NKA в QEMU. Штатная прошивка Nikon его не запускает. | Output is `out/HELLO.NKA`. Use a new filename for another build. This example requires a compatible NKA loader in QEMU. Stock Nikon firmware cannot launch it. |
-| **Проверка меню.** Второму блоку нужны GCC для ПК и заголовки реконструкции. Ожидайте `HOST TEST: all checks passed`. | **Menu test.** The second block needs a host GCC and the reconstruction headers. Expect `HOST TEST: all checks passed`. |
+| Для теста M4 нужны Python 3.12 и обычный GCC в PATH. Все заголовки уже в [include/](include/). | The M4 test uses Python 3.12 and host GCC on PATH. All headers are in [include/](include/). |
+| Ожидайте `HOST TEST: all checks passed`. Камера и соседние проекты не нужны. | Expect `HOST TEST: all checks passed`. No camera or sibling repositories needed. |
 
-**PowerShell · из корня проекта / from the repository root**
-
-```powershell
-py -3.12 ../z50-qemu-emulator/workspace-2026-12-16/tools/build_nka.py hello --output out/HELLO.NKA
-```
-
-**M4 · тест / test**
+**Code → Download ZIP** · Распакуйте проект и откройте PowerShell в папке с [reproduce.py](reproduce.py). / Extract the project and open PowerShell in the folder containing [reproduce.py](reproduce.py).
 
 ```powershell
-gcc -std=c11 -I../z50-firmware-reconstruction/include -Iext-loader ext-loader/ext_manifest.c ext-loader/test_ext_manifest_host.c -o menu-test.exe
-.\menu-test.exe
+py -3.12 -B reproduce.py
 ```
+
+### Сборка HELLO.NKA · Build HELLO.NKA
+
+**RU**  Установите Arm GNU Toolchain (`arm-none-eabi-gcc` в PATH). [Сборщик](tools/build_nka.py) создаёт новый файл. Для запуска нужен совместимый загрузчик NKA. Штатное меню Nikon его не содержит.
+
+**EN**  Install Arm GNU Toolchain with `arm-none-eabi-gcc` on PATH. The [builder](tools/build_nka.py) creates a new file. Running it requires a compatible NKA loader, absent from the stock Nikon menu.
+
+```powershell
+py -3.12 tools/build_nka.py hello --output out/HELLO.NKA
+```
+
+Все проверенные цели / Tested targets — `hello`, `snake`, `snakex`, `sustest`, `dirtest`, `audtest`, `nes`. [Расширенный загрузчик](ext-loader/README.ru.md) · [Extension loader](ext-loader/README.md).
 
 **RU** · [Запуск NKA](docs/running-apps.ru.md) · [Формат](docs/apps-platform.ru.md) · [Загрузчик](docs/ext-loader.ru.md)
 
 **EN** · [Launch NKA](docs/running-apps.md) · [Format](docs/apps-platform.md) · [Loader](docs/ext-loader.md)
 
 [Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-menu-ext/README.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.md)
-<!-- /quick-start -->
 
-[Русская версия](README.ru.md)
+<!-- /quick-start -->
 
 > **[Support the project](https://donatr.ee/zondst/)** · Development took nearly two months. Your support helps me continue researching the Nikon Z50, test new features on the camera and release updates.
 
@@ -189,7 +198,7 @@ sources of the menu engine and the applications ([`apps/`](apps/), [`ext-loader/
 tools, stands and stand data. Files without their own SPDX header are covered by
 the repository license.
 
-- Files carrying an `SPDX-License-Identifier: GPL-3.0-or-later` header keep it (59 files: the
+- Files carrying an `SPDX-License-Identifier: GPL-3.0-or-later` header keep it (the
   sources in [`apps/`](apps/) and [`ext-loader/`](ext-loader/), the folders [`tools/apps/`](tools/apps/), [`tools/nka/`](tools/nka/), [`tools/research/`](tools/research/), the file
   [`tools/menu_pages.py`](tools/menu_pages.py)); the header matches the repository license.
 - Third-party components keep their own licenses: QEMU (GPL), Unicorn (GPLv2 / BSD-2 for the

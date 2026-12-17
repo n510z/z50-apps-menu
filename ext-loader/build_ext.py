@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Build the ext-loader prototype and NKA1 applications with extended metadata (hdr_size 128).
 
-Read-only use of build_nka.py from the research workspace (the build_btscan.py pattern): the
+Use the bundled tools/build_nka.py: the
 module is imported, its linker/link() are reused, APPS is extended, and build_app's two-pass
 relocation logic is repeated here with a 128-byte header instead of the classic 52.
 
-Workspace-only dependency (not included in the repository): build_nka.py and the firmware
-headers. Point the environment variable Z50_WORKSPACE_TOOLS at that tools folder
-(it also needs Z50_MV10_APPS for --with-vdlab).
+The optional Z50_WORKSPACE_TOOLS and Z50_MV10_APPS overrides are for older layouts.
 
 File layout written by build_app_ext:
     +0    nka_header_t (52 bytes, hdr_size = 128, crc16 over the image only)
@@ -28,18 +26,14 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOOLS = Path(os.environ.get('Z50_WORKSPACE_TOOLS', ''))
+TOOLS = Path(os.environ.get('Z50_WORKSPACE_TOOLS', HERE.parent / 'tools')).resolve()
 sys.dont_write_bytecode = True
 
 
-def _tools_dir():
-    if not TOOLS.is_dir():
-        raise SystemExit('workspace-only dependency (not included): set Z50_WORKSPACE_TOOLS '
-                         'to the tools folder with build_nka.py')
-    return TOOLS
+if not (TOOLS / 'build_nka.py').is_file():
+    raise SystemExit(f'Missing {TOOLS / "build_nka.py"}')
 
-
-sys.path.insert(0, str(_tools_dir()))
+sys.path.insert(0, str(TOOLS))
 import build_nka as nka  # noqa: E402  (read-only import; APPS/CFLAGS are extended below, the project files stay untouched)
 
 # the stubs and the loader include ext_mail.h from this folder
@@ -70,12 +64,12 @@ VDLAB_SPEC = ('vdlab/vdlab.c', 'vdlab_main', 'VDLAB', 'VDLAB video lab', FLAG_RE
 
 
 def vdlab_spec():
-    """VDLAB source lives in the workspace apps tree (not included); resolve it on demand."""
-    mv10 = Path(os.environ.get('Z50_MV10_APPS', ''))
-    if not mv10.is_dir():
-        raise SystemExit('workspace-only dependency (not included): set Z50_MV10_APPS to the '
-                         'apps folder with vdlab/vdlab.c')
-    return (mv10 / VDLAB_SPEC[0],) + VDLAB_SPEC[1:]
+    source = HERE.parent / 'apps/vdlab.c'
+    if os.environ.get('Z50_MV10_APPS'):
+        source = Path(os.environ['Z50_MV10_APPS']) / VDLAB_SPEC[0]
+    if not source.is_file():
+        raise SystemExit(f'Missing {source}')
+    return (source.resolve(),) + VDLAB_SPEC[1:]
 
 
 def _ascii_field(value, cap, what):

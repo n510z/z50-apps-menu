@@ -2,6 +2,8 @@
 
 [Русская версия](running-apps.ru.md)
 
+[Build seven apps from this repository](../README.md). The instructions below describe the early S138 loader. For XZ use the [MODS guide](https://github.com/n510z/z50-sd-mods/blob/main/GUIDE.md).
+
 Applications are `.NKA` files on the SD card; the S138 loader
 runs `A:\SNAKE.NKA` from the "Apps" row (see [apps-platform.md](apps-platform.md)). The loader
 expects exactly the name `SNAKE.NKA`, so a built app is renamed to `SNAKE.NKA` before it goes

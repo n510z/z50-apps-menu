@@ -2,6 +2,8 @@
 
 [English version](running-apps.md)
 
+[Сборка семи приложений из этого репозитория](../README.ru.md). Описание ниже относится к раннему загрузчику S138. Для XZ используйте [инструкцию MODS](https://github.com/n510z/z50-sd-mods/blob/main/GUIDE.ru.md).
+
 Приложения — файлы `.NKA` на SD-карте; загрузчик S138 запускает
 `A:\SNAKE.NKA` из строки «Apps» (см. [apps-platform.ru.md](apps-platform.ru.md)). Загрузчик
 ждёт именно имя `SNAKE.NKA`, поэтому собранное приложение переименовывается в `SNAKE.NKA`

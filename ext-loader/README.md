@@ -24,24 +24,17 @@ A "menu from card" prototype: the loader finds NKA applications on the card
 | [`COORD-rerun-stand.log`](COORD-rerun-stand.log) | the 20/20 stand re-run log |
 | [`out/`](out/) | built samples: `HELLO.NKA`, `AA.NKA`, `BB.NKA`, `VDLAB.NKA` (≤ 200 KB) |
 
-## Usage
+## Test and build
 
-```bash
-# build (needs cross-gcc and the workspace modules):
-python -I -B build_ext.py --out-dir out
+From the z50-apps-menu root run `py -3.12 reproduce.py` for the host GCC test. For the full suite add Arm GNU Toolchain to PATH as well and run the following commands. All headers, the [builder](../tools/build_nka.py) and the [Unicorn helper](arm_fixture.py) are included in this repository.
 
-# the stand:
-python -I -B test_ext_loader.py
+```powershell
+py -3.12 -m pip install unicorn==2.1.4 capstone==5.0.7
+py -3.12 -I -B ext-loader/test_ext_loader.py
+py -3.12 -I -B ext-loader/build_ext.py --out-dir out-ext --with-vdlab
 ```
 
-## Dependencies
-
-- `build_ext.py` — `arm-none-eabi-gcc` and the `build_nka` module from the research workspace
-  (not included in the repository): the `Z50_WORKSPACE_TOOLS` environment variable;
-  `--with-vdlab` also needs `Z50_MV10_APPS`.
-- `test_ext_loader.py` — `unicorn`, `capstone`, the same `Z50_WORKSPACE_TOOLS`.
-- The manifest host test — any gcc; the `Z50_FW_INCLUDE` variable points at the firmware
-  headers folder (a workspace-only dependency).
+Expect 20 tests and OK. The builder writes HELLO.NKA, AA.NKA, BB.NKA and VDLAB.NKA with extended headers. Choose a fresh output directory on your PC.
 
 ## Provenance
 

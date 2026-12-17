@@ -24,24 +24,17 @@
 | [`COORD-rerun-stand.log`](COORD-rerun-stand.log) | журнал перепрогона стенда 20/20 |
 | [`out/`](out/) | собранные примеры: `HELLO.NKA`, `AA.NKA`, `BB.NKA`, `VDLAB.NKA` (≤ 200 КБ) |
 
-## Использование
+## Проверка и сборка
 
-```bash
-# сборка (нужны cross-gcc и модули рабочей среды):
-python -I -B build_ext.py --out-dir out
+Из корня z50-apps-menu выполните `py -3.12 reproduce.py` для простого теста с GCC для ПК. Для полного стенда добавьте в PATH также Arm GNU Toolchain и выполните команды ниже. Все заголовки, [сборщик](../tools/build_nka.py) и [стенд Unicorn](arm_fixture.py) входят в этот репозиторий.
 
-# стенд:
-python -I -B test_ext_loader.py
+```powershell
+py -3.12 -m pip install unicorn==2.1.4 capstone==5.0.7
+py -3.12 -I -B ext-loader/test_ext_loader.py
+py -3.12 -I -B ext-loader/build_ext.py --out-dir out-ext --with-vdlab
 ```
 
-## Зависимости
-
-- `build_ext.py` — `arm-none-eabi-gcc` и модуль `build_nka` из рабочей среды (в репозиторий
-  не входит): переменная окружения `Z50_WORKSPACE_TOOLS`; для `--with-vdlab` ещё и
-  `Z50_MV10_APPS`.
-- `test_ext_loader.py` — `unicorn`, `capstone`, тот же `Z50_WORKSPACE_TOOLS`.
-- Хост-тест манифеста — любой gcc; переменная `Z50_FW_INCLUDE` указывает на папку заголовков
-  прошивки (зависимость из рабочей среды).
+Ожидайте 20 тестов и OK. Сборка создаёт HELLO.NKA, AA.NKA, BB.NKA и VDLAB.NKA с расширенными заголовками. В качестве папки вывода выберите новую папку на ПК.
 
 ## Первоисточники
 

@@ -20,13 +20,11 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# workspace-only dependency (not included): build_nka.py and friends live in the research
-# workspace; point Z50_WORKSPACE_TOOLS at that tools folder
-sys.path.insert(0, os.environ.get('Z50_WORKSPACE_TOOLS', ''))
+sys.path.insert(0, os.environ.get('Z50_WORKSPACE_TOOLS', str(HERE.parent / 'tools')))
 sys.path.insert(0, str(HERE))
 import build_nka as nka  # noqa: E402
 import build_ext as be  # noqa: E402
-import z50_native  # noqa: E402
+import arm_fixture as z50_native  # noqa: E402
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_PROT_READ, UC_PROT_EXEC, UC_HOOK_CODE  # noqa: E402
 from unicorn.arm_const import *  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
@@ -555,10 +553,7 @@ class Form(unittest.TestCase):
 class ManifestHost(unittest.TestCase):
     def test_native_gcc(self):
         """The same ext_manifest.c compiled by the host gcc against a mock app_api_t."""
-        fw_include = os.environ.get('Z50_FW_INCLUDE')
-        if not fw_include:
-            self.fail('workspace-only dependency (not included): set Z50_FW_INCLUDE to the '
-                      'firmware include folder used by ext_manifest.c')
+        fw_include = os.environ.get('Z50_FW_INCLUDE', str(HERE.parent / 'include'))
         gcc = shutil.which('gcc')
         if gcc is None:
             self.fail('host gcc not found on PATH')
